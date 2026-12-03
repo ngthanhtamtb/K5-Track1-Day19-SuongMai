@@ -1,16 +1,16 @@
 # AI Support Log — Nhóm SuongMai
 
-> Nhật ký ghi nhận trung thực, minh bạch việc sử dụng công cụ AI của cả nhóm trong Lab Ngày 19 (ai dùng, dùng vào việc gì, hiệu quả ra sao và nhóm đã tự tay kiểm tra/sửa những lỗi nào của AI).
+> Nhật ký ghi nhận trung thực, minh bạch việc sử dụng công cụ AI của cả nhóm trong Lab Ngày 19 theo cấu trúc bắt buộc: **Công cụ đã dùng**, **Mục đích sử dụng**, **Kết quả AI tạo ra**, và **Phần nhóm đã tự tay chỉnh sửa/bác bỏ**.
 
 ---
 
 ## 1. Bảng nhật ký sử dụng AI theo thành viên
 
-| Thành viên (Họ tên & Mã HV) | Công cụ AI đã dùng | Mục đích / Khâu sử dụng | Mức độ hiệu quả | Những điểm sai sót của AI & Cách thành viên tự sửa |
+| Thành viên (Họ tên & Mã HV) | Công cụ đã dùng | Mục đích sử dụng | Kết quả AI tạo ra | Phần nhóm / thành viên đã tự tay chỉnh sửa / bác bỏ |
 | :--- | :--- | :--- | :--- | :--- |
-| `[Thành viên 1 — Mã HV 1]` | `[VD: ChatGPT / Claude / Cursor / Figma AI]` | `[VD: Tạo dữ liệu mẫu, code micro-prototype Option A]` | `[...]` | `[VD: AI tự thêm tính năng ngoài phạm vi, thiếu nút Undo → Đã tự tay bỏ bớt và thêm nút hoàn tác]` |
-| `[Thành viên 2 — Mã HV 2]` | `[...]` | `[...]` | `[...]` | `[...]` |
-| `[Thành viên 3 — Mã HV 3]` | `[...]` | `[...]` | `[...]` | `[...]` |
+| `Đỗ Thanh Mai — 2A202603862` | `[...]` | `[...]` | `[...]` | `[...]` |
+| **Lê Tuấn Đạt — `2A202603949`** | Antigravity AI (Gemini) | Giải thích cấu trúc bài Lab 17–18–19; hỗ trợ code giao diện HTML/CSS/JS tĩnh cho Micro-Prototype **Option B (Inbox Cuối Ngày Co-Creation)** và viết nháp Prototype Annotation theo `three-option-design-sheet.md`. | Tạo mã nguồn `prototypes/option-b/index.html` gồm 3 màn hình (5 mẩu thô → Inbox 20:00 với banner kỳ vọng, thẻ nháp, badge độ tin cậy thấp, modal ảnh gốc, sửa hạn, lọc nhiễu slide, nút tạo thủ công, Undo toast → Màn kết quả & nút Reset) và nháp `prototypes/option-b/README.md`. | Tự chọn nhận vai **Option B**; rà soát đối chiếu 100% 5 mẩu dữ liệu mẫu và 4 trụ cột Human–AI với bản chốt của nhóm trưởng (`three-option-design-sheet.md`), giữ đúng phạm vi 3 màn hình (không nối API/backend/đăng nhập thừa), tự kiểm tra bấm thử luồng duyệt/sửa/hoàn tác/reset trên trình duyệt trước khi mở PR. |
+| `Nguyễn Thành Tâm — 2A202603933` | `[...]` | `[...]` | `[...]` | `[...]` |
 
 ---
 

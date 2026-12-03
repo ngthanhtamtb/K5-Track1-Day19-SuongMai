@@ -24,11 +24,11 @@
 - **Trạng thái quyền truy cập:** `[ ] Đã mở Anyone with the link can view`
 - **Người phụ trách:** `[Họ tên — Mã HV]`
 
-### Option B — `[Tên ngắn của Option B]`
-- **Link trải nghiệm:** `[Dán URL Prototype B]`
-- **Công cụ dựng:** `[VD: Figma / v0 / Lovable / HTML-JS / ...]`
-- **Trạng thái quyền truy cập:** `[ ] Đã mở Anyone with the link can view`
-- **Người phụ trách:** `[Họ tên — Mã HV]`
+### Option B — Inbox Cuối Ngày Co-Creation *(Tự trị trung bình)*
+- **Link trải nghiệm:** https://letuandat131.github.io/K5-Track1-Day19-OptionB/ *(mã nguồn trong repo nhóm: [prototypes/option-b/index.html](./prototypes/option-b/index.html))*
+- **Công cụ dựng:** HTML/CSS/JS tĩnh (triển khai trên GitHub Pages, chạy trực tiếp trên điện thoại & trình duyệt)
+- **Trạng thái quyền truy cập:** `[x]` Đã mở Anyone with the link can view (HTTP 200 công khai)
+- **Người phụ trách:** Lê Tuấn Đạt — `2A202603949`
 
 ### Option C — `[Tên ngắn của Option C]`
 - **Link trải nghiệm:** `[Dán URL Prototype C]`

@@ -43,7 +43,7 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 | Phương án | Cơ chế hoạt động & Mức độ tự trị Người–AI | Link trải nghiệm Prototype |
 | :--- | :--- | :--- |
 | **Option A — User-Led + In-line Assist** *(Tự trị thấp)* | Người dùng tự đánh dấu việc cần làm và chủ động bấm gọi AI khi cần trích xuất nội dung/hạn từ ảnh hoặc ghi chú. | `[Link Prototype A]` |
-| **Option B — Inbox Cuối Ngày Co-Creation** *(Tự trị trung bình)* | Hệ thống gom ghi chú/ảnh trong ngày vào hàng đợi 20:00; AI soạn sẵn bản nháp việc & hạn để người dùng duyệt/sửa trước khi đặt nhắc. | `[Link Prototype B]` |
+| **Option B — Inbox Cuối Ngày Co-Creation** *(Tự trị trung bình)* | Hệ thống gom ghi chú/ảnh trong ngày vào hàng đợi 20:00; AI soạn sẵn bản nháp việc & hạn để người dùng duyệt/sửa trước khi đặt nhắc. | [Trải nghiệm Option B](https://letuandat131.github.io/K5-Track1-Day19-OptionB/) |
 | **Option C — Autonomous Realtime Agent** *(Tự trị cao)* | AI tự động quét realtime khi có ghi chú/ảnh mới, tự tạo việc & đặt lịch nhắc; đẩy các mục mơ hồ sang *Human Escalation* để người dùng giám sát/hoàn tác. | `[Link Prototype C]` |
 
 ---
@@ -55,7 +55,7 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
   `[Phụ trách Option ..., đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`
 
 - **Lê Tuấn Đạt — `2A202603949`:**  
-  `[Phụ trách Option ..., đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`
+  Phụ trách thiết kế & dựng Micro-Prototype **Option B (Inbox Cuối Ngày Co-Creation)** bám sát 4 trụ cột Human–AI (`Expectation`, `Agency`, `Evidence`, `Control & Recovery`) và bộ 5 dữ liệu mẫu dùng chung; triển khai link trải nghiệm công khai trên GitHub Pages và chuẩn bị Prototype Annotation cho phiên kiểm thử số 2.
 
 - **Nguyễn Thành Tâm — `2A202603933`:**  
   `[Phụ trách Option ..., đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`

@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Option B — Inbox Cuối Ngày (Co-Creation)</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #bbf7d0;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 92px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-opt {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .step-indicator {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .btn-reset {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .expectation-banner {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .expectation-banner .icon {
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .expectation-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+    }
+
+    /* Raw 5 items (Screen 1) */
+    .raw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .raw-item {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .raw-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .raw-type {
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .raw-body {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* Mock screenshots */
+    .mock-thumb {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .zalo-mock {
+      background: #e5effa;
+      padding: 10px;
+      font-size: 13px;
+    }
+
+    .zalo-header {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 6px;
+    }
+
+    .zalo-bubble {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      color: #0f172a;
+    }
+
+    .slide-mock {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      color: #f8fafc;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .slide-mock .slide-title {
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    /* Task Cards (Screen 2) */
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .task-card.is-uncertain {
+      border-color: var(--warn-border);
+      background: #fffdf7;
+    }
+
+    .task-card.is-approved {
+      border-color: var(--success-border);
+      background: var(--success-soft);
+    }
+
+    .task-card.is-rejected {
+      opacity: 0.6;
+      background: var(--surface-soft);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .conf-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .conf-high {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .conf-low {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    .conf-muted {
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .source-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .source-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    .task-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .task-deadline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .deadline-pill {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .deadline-set {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .deadline-missing {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px dashed var(--warn-border);
+    }
+
+    .evidence-note {
+      font-size: 12px;
+      color: var(--subtle);
+      background: rgba(15, 23, 42, 0.03);
+      padding: 6px 9px;
+      border-radius: 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .btn {
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-approve {
+      background: var(--success);
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .btn-approve.approved {
+      background: #ffffff;
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-reject {
+      background: var(--surface);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-reject:hover {
+      background: var(--danger-soft);
+    }
+
+    /* Inline edit panel */
+    .edit-box {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edit-box label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .edit-box input, .edit-box select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    /* Noise drawer */
+    .noise-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .noise-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .noise-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Sticky bottom bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+      z-index: 25;
+    }
+
+    .bottom-bar .btn-main {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 12px;
+    }
+
+    /* Toast Undo */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 448px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      z-index: 40;
+    }
+
+    .toast button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .summary-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span>NoteFlow</span>
+          <span class="badge-opt">Option B · Co-Creation</span>
+        </div>
+        <div class="step-indicator" id="stepIndicator">Màn 1/3 · Dữ liệu lưu vội trong ngày</div>
+      </div>
+      <button class="btn-reset" onclick="resetPrototype()" title="Đưa về trạng thái ban đầu cho lượt test mới">↻ Reset</button>
+    </header>
+
+    <!-- SCREEN 1: COMMON CONTEXT -->
+    <main class="content" id="screen1">
+      <div class="expectation-banner">
+        <span class="icon">🕗</span>
+        <div>
+          <p><strong>20:00 — Đã đến giờ rà Inbox Cuối Ngày</strong></p>
+          <p style="margin-top: 3px;">Hôm nay bạn đã lưu vội <strong>5 mẩu thông tin</strong> (ảnh chụp màn hình &amp; ghi chú) nhưng chưa đặt nhắc việc. Nhấn nút bên dưới để mở bản nháp AI đã gom sẵn.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>5 mẩu vừa lưu hôm nay</span>
+          <span style="font-size:12px; color:var(--subtle); font-weight:500;">Chạm ảnh để xem rõ</span>
+        </h2>
+        <p class="section-sub">Dữ liệu thô từ điện thoại &amp; laptop của bạn trong ngày.</p>
+
+        <div class="raw-list" id="rawList"></div>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: CRITICAL INTERACTION (INBOX 20:00) -->
+    <main class="content hidden" id="screen2">
+      <div class="expectation-banner">
+        <span class="icon">🤖</span>
+        <div>
+          <p><strong>AI đã gom &amp; soạn nháp từ 5 mẩu hôm nay.</strong></p>
+          <p style="margin-top: 3px;">Lịch nhắc <strong>chỉ bật sau khi bạn bấm Duyệt</strong>. Các mục thiếu giờ được giữ trống để bạn tự quyết định.</p>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:13px; font-weight:700; color:var(--muted);" id="draftCounter">Việc AI đề xuất (4 mục)</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="openRawModal()">📂 Xem 5 mẩu gốc</button>
+          <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="openManualModal()">＋ Tạo thủ công</button>
+        </div>
+      </div>
+
+      <div id="draftList" style="display:flex; flex-direction:column; gap:12px;"></div>
+
+      <!-- Filtered Noise Drawer -->
+      <div class="noise-box">
+        <div class="noise-header" onclick="toggleNoise()">
+          <span id="noiseSummaryText">🧹 AI đã tạm lọc nhiễu (1 mục) — Bấm xem</span>
+          <span id="noiseArrow">▼</span>
+        </div>
+        <div class="noise-body hidden" id="noiseBody"></div>
+      </div>
+    </main>
+
+    <!-- SCREEN 3: RESULT / USER DECISION -->
+    <main class="content hidden" id="screen3">
+      <div class="card">
+        <span class="summary-pill">✅ Đã xác nhận lịch nhắc cuối ngày</span>
+        <h2 class="section-title" style="margin-top:10px;">Lịch nhắc đã bật chính thức</h2>
+        <p class="section-sub">Bạn vẫn có thể sửa giờ, hoàn tác hoặc quay lại Inbox để điều chỉnh.</p>
+        <div id="finalApprovedList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">Các mục đã bỏ qua / lọc nhiễu</h3>
+        <div id="finalIgnoredList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="goToScreen(2)">← Quay lại sửa ở Inbox</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="resetPrototype()">↻ Reset để test lại</button>
+      </div>
+    </main>
+
+    <!-- STICKY BOTTOM CTA -->
+    <div class="bottom-bar" id="bottomBar1">
+      <button class="btn btn-primary btn-main" onclick="goToScreen(2)">
+        Mở Inbox Cuối Ngày (20:00) →
+      </button>
+    </div>
+
+    <div class="bottom-bar hidden" id="bottomBar2">
+      <button class="btn btn-primary btn-main" id="confirmAllBtn" onclick="goToScreen(3)">
+        Xác nhận &amp; Bật lịch nhắc (0 việc đã duyệt)
+      </button>
+    </div>
+  </div>
+
+  <!-- UNDO TOAST -->
+  <div class="toast hidden" id="undoToast">
+    <span id="undoMsg">Đã cập nhật mục</span>
+    <button onclick="performUndo()">Hoàn tác</button>
+  </div>
+
+  <!-- EVIDENCE / SOURCE MODAL -->
+  <div class="modal-backdrop hidden" id="sourceModal" onclick="if(event.target===this) closeModal('sourceModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="sourceModalTitle">Nguồn dữ liệu gốc</span>
+        <button class="btn-reset" onclick="closeModal('sourceModal')">Đóng ✕</button>
+      </div>
+      <div id="sourceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MANUAL ADD FALLBACK MODAL -->
+  <div class="modal-backdrop hidden" id="manualModal" onclick="if(event.target===this) closeModal('manualModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>＋ Tạo việc thủ công</span>
+        <button class="btn-reset" onclick="closeModal('manualModal')">Đóng ✕</button>
+      </div>
+      <div class="edit-box" style="border-top:none; padding-top:0;">
+        <label>Tên việc cần làm
+          <input type="text" id="manualTitle" placeholder="Ví dụ: Gọi điện xác nhận lịch họp" />
+        </label>
+        <label>Hạn nhắc mong muốn
+          <input type="text" id="manualDeadline" placeholder="Ví dụ: 19:00 Hôm nay / Thứ Bảy 09:00" />
+        </label>
+        <button class="btn btn-primary" onclick="addManualTask()">Thêm &amp; Duyệt luôn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RAW 5 ITEMS MODAL -->
+  <div class="modal-backdrop hidden" id="rawModal" onclick="if(event.target===this) closeModal('rawModal')">
+    <div class="modal-card" style="max-height: 82vh; overflow-y: auto;">
+      <div class="modal-head">
+        <span>📂 Toàn bộ 5 mẩu gốc hôm nay</span>
+        <button class="btn-reset" onclick="closeModal('rawModal')">Đóng ✕</button>
+      </div>
+      <div class="raw-list" id="rawModalList"></div>
+    </div>
+  </div>
+
+  <script>
+    // 70% INVARIANT DATA FIXTURE (Shared across Option A, B, C)
+    const RAW_ITEMS = [
+      {
+        id: "raw-1",
+        type: "Ảnh chụp Zalo",
+        time: "14:20",
+        text: "Lớp nhớ nộp bài tập nhóm track 1 trước 21:00 thứ Sáu nhé",
+        mockKind: "zalo",
+        sender: "Nhóm Track 1 · K5",
+      },
+      {
+        id: "raw-2",
+        type: "Ảnh chụp slide",
+        time: "10:15",
+        text: "Slide: Human-Centered AI Design — 4 Design Pillars (Expectation, Agency, Evidence, Recovery)",
+        mockKind: "slide",
+      },
+      {
+        id: "raw-3",
+        type: "Ghi chú chữ",
+        time: "16:05",
+        text: "Đóng tiền điện tháng này, mã KH: PE012345",
+        mockKind: "note",
+      },
+      {
+        id: "raw-4",
+        type: "Tin nhắn tự gửi",
+        time: "11:30",
+        text: "Fix API login với team, task tuần này",
+        mockKind: "selfmsg",
+      },
+      {
+        id: "raw-5",
+        type: "Ghi chú trên lớp",
+        time: "09:45",
+        text: "Tìm hiểu thêm về mô hình Human-in-the-loop",
+        mockKind: "note",
+      }
+    ];
+
+    function createInitialState() {
+      return {
+        screen: 1,
+        noiseExpanded: false,
+        editingId: null,
+        undoStack: [],
+        tasks: [
+          {
+            id: "t1",
+            rawId: "raw-1",
+            title: "Nộp bài tập nhóm track 1",
+            deadline: "21:00 Thứ Sáu",
+            confidence: "high",
+            confidenceLabel: "Độ tự tin: Cao",
+            evidence: "Trích từ Ảnh Zalo (14:20): \"nộp bài tập nhóm track 1 trước 21:00 thứ Sáu\"",
+            status: "pending", // pending | approved | rejected
+          },
+          {
+            id: "t2",
+            rawId: "raw-3",
+            title: "Đóng tiền điện tháng này (Mã KH: PE012345)",
+            deadline: "",
+            confidence: "low",
+            confidenceLabel: "Độ tự tin: Thấp — thiếu giờ",
+            evidence: "Trích từ Ghi chú chữ (16:05): không có ngày/giờ cụ thể nên AI không tự đặt lịch.",
+            status: "pending",
+          },
+          {
+            id: "t3",
+            rawId: "raw-4",
+            title: "Fix API login với team",
+            deadline: "",
+            confidence: "low",
+            confidenceLabel: "Độ tự tin: Thấp — thiếu giờ",
+            evidence: "Trích từ Tin nhắn tự gửi (11:30): chỉ ghi \"task tuần này\", chưa rõ hạn chốt.",
+            status: "pending",
+          },
+          {
+            id: "t4",
+            rawId: "raw-5",
+            title: "Tìm hiểu thêm về mô hình Human-in-the-loop",
+            deadline: "Cuối tuần (gợi ý nhẹ)",
+            confidence: "medium",
+            confidenceLabel: "Việc đọc thêm · Không gấp",
+            evidence: "Trích từ Ghi chú trên lớp (09:45): mục tham khảo mở rộng.",
+            status: "pending",
+          }
+        ],
+        noiseItems: [
+          {
+            id: "n1",
+            rawId: "raw-2",
+            title: "Ảnh chụp slide bài giảng (4 Design Pillars)",
+            reason: "AI nhận diện là tài liệu tham khảo lý thuyết, không phải đầu việc.",
+            restored: false,
+          }
+        ]
+      };
+    }
+
+    let state = createInitialState();
+    let toastTimer = null;
+
+    function renderRawMock(raw) {
+      if (raw.mockKind === "zalo") {
+        return `
+          <div class="mock-thumb zalo-mock" onclick="openSourceModal('${raw.id}')">
+            <div class="zalo-header">💬 ${raw.sender} · ${raw.time}</div>
+            <div class="zalo-bubble">${raw.text}</div>
+          </div>
+        `;
+      }
+      if (raw.mockKind === "slide") {
+        return `
+          <div class="mock-thumb slide-mock" onclick="openSourceModal('${raw.id}')">
+            <div class="slide-title">📊 Slide Bài Giảng · Day 18</div>
+            <div>Human-Centered AI Design: 4 trụ cột (Expectation, Agency, Evidence, Control &amp; Recovery)</div>
+          </div>
+        `;
+      }
+      return `<div class="raw-body">“${raw.text}”</div>`;
+    }
+
+    function renderScreen1() {
+      const container = document.getElementById("rawList");
+      container.innerHTML = RAW_ITEMS.map(item => `
+        <div class="raw-item">
+          <div class="raw-meta">
+            <span class="raw-type">${item.type}</span>
+            <span>Hôm nay, ${item.time}</span>
+          </div>
+          ${renderRawMock(item)}
+        </div>
+      `).join("");
+    }
+
+    function renderScreen2() {
+      const list = document.getElementById("draftList");
+      const activeTasks = state.tasks;
+      const approvedCount = activeTasks.filter(t => t.status === "approved").length;
+      const pendingCount = activeTasks.filter(t => t.status === "pending").length;
+
+      document.getElementById("draftCounter").textContent =
+        `Việc AI gom nháp (${activeTasks.length} mục · ${approvedCount} đã duyệt, ${pendingCount} chờ)`;
+
+      list.innerHTML = activeTasks.map(task => {
+        const isEditing = state.editingId === task.id;
+        const isLow = task.confidence === "low" && !task.deadline;
+        const cardClasses = [
+          "task-card",
+          isLow && task.status === "pending" ? "is-uncertain" : "",
+          task.status === "approved" ? "is-approved" : "",
+          task.status === "rejected" ? "is-rejected" : ""
+        ].filter(Boolean).join(" ");
+
+        let badgeClass = "conf-muted";
+        if (task.confidence === "high") badgeClass = "conf-high";
+        if (task.confidence === "low" && !task.deadline) badgeClass = "conf-low";
+
+        const deadlineHtml = task.deadline
+          ? `<span class="deadline-pill deadline-set">⏰ ${escapeHtml(task.deadline)}</span>`
+          : `<span class="deadline-pill deadline-missing">⚠️ Chưa rõ giờ — cần bạn chọn</span>`;
+
+        const statusNote = task.status === "approved"
+          ? `<span style="font-size:12px; font-weight:700; color:var(--success);">✓ Sẽ bật nhắc</span>`
+          : task.status === "rejected"
+            ? `<span style="font-size:12px; font-weight:700; color:var(--danger);">✕ Đã bỏ qua</span>`
+            : "";
+
+        return `
+          <div class="${cardClasses}" id="card-${task.id}">
+            <div class="card-top">
+              <span class="conf-badge ${badgeClass}">${task.confidenceLabel}</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                ${statusNote}
+                ${task.rawId ? `<button class="source-btn" onclick="openSourceModal('${task.rawId}')">🔍 Nguồn gốc</button>` : ""}
+              </div>
+            </div>
+
+            <h3 class="task-title">${escapeHtml(task.title)}</h3>
+
+            <div class="task-deadline-row">
+              <span>Hạn nhắc:</span>
+              ${deadlineHtml}
+            </div>
+
+            <div class="evidence-note">${escapeHtml(task.evidence)}</div>
+
+            ${isEditing ? `
+              <div class="edit-box">
+                <label>Tên việc cần làm
+                  <input type="text" id="edit-title-${task.id}" value="${escapeAttr(task.title)}" />
+                </label>
+                <label>Chọn nhanh hoặc tự nhập hạn nhắc
+                  <select onchange="applyQuickDeadline('${task.id}', this.value)">
+                    <option value="">-- Chọn gợi ý nhanh --</option>
+                    <option value="20:30 Tối nay">20:30 Tối nay</option>
+                    <option value="09:00 Sáng mai">09:00 Sáng mai</option>
+                    <option value="21:00 Thứ Sáu">21:00 Thứ Sáu</option>
+                    <option value="18:00 Chủ Nhật">18:00 Chủ Nhật</option>
+                  </select>
+                  <input type="text" id="edit-deadline-${task.id}" value="${escapeAttr(task.deadline)}" placeholder="Ví dụ: 19:00 Ngày mai" />
+                </label>
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-primary" style="flex:1;" onclick="saveEdit('${task.id}')">Lưu thay đổi</button>
+                  <button class="btn btn-outline" onclick="cancelEdit()">Huỷ</button>
+                </div>
+              </div>
+            ` : `
+              <div class="card-actions">
+                ${task.status !== "rejected" ? `
+                  <button class="btn btn-approve ${task.status === "approved" ? "approved" : ""}" onclick="toggleApprove('${task.id}')">
+                    ${task.status === "approved" ? "✓ Đã duyệt (Bấm để bỏ)" : "✓ Duyệt đặt nhắc"}
+                  </button>
+                  <button class="btn btn-outline" onclick="startEdit('${task.id}')">✏️ Sửa</button>
+                  <button class="btn btn-reject" onclick="rejectTask('${task.id}')">Không phải việc</button>
+                ` : `
+                  <button class="btn btn-outline" style="flex:1;" onclick="restoreTask('${task.id}')">↩ Khôi phục lại việc này</button>
+                `}
+              </div>
+            `}
+          </div>
+        `;
+      }).join("");
+
+      // Noise drawer
+      const activeNoise = state.noiseItems.filter(n => !n.restored);
+      document.getElementById("noiseSummaryText").textContent =
+        `🧹 AI đã tạm lọc nhiễu (${activeNoise.length} mục) — Bấm xem`;
+      const noiseBody = document.getElementById("noiseBody");
+      if (activeNoise.length === 0) {
+        noiseBody.innerHTML = `<div style="font-size:13px; color:var(--subtle);">Không còn mục nào bị ẩn.</div>`;
+      } else {
+        noiseBody.innerHTML = activeNoise.map(n => `
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="font-size:13px; font-weight:600;">${escapeHtml(n.title)}</div>
+            <div style="font-size:12px; color:var(--subtle);">${escapeHtml(n.reason)}</div>
+            <div style="display:flex; gap:8px;">
+              <button class="source-btn" onclick="openSourceModal('${n.rawId}')">🔍 Xem ảnh gốc</button>
+              <button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="restoreNoise('${n.id}')">↩ Khôi phục thành việc cần làm</button>
+            </div>
+          </div>
+        `).join("");
+      }
+      noiseBody.classList.toggle("hidden", !state.noiseExpanded);
+      document.getElementById("noiseArrow").textContent = state.noiseExpanded ? "▲" : "▼";
+
+      document.getElementById("confirmAllBtn").textContent =
+        `Xác nhận & Bật lịch nhắc (${approvedCount} việc đã duyệt)`;
+    }
+
+    function renderScreen3() {
+      const approved = state.tasks.filter(t => t.status === "approved");
+      const ignored = [
+        ...state.tasks.filter(t => t.status !== "approved"),
+        ...state.noiseItems.filter(n => !n.restored).map(n => ({ id: n.id, title: n.title, isNoise: true }))
+      ];
+
+      const appList = document.getElementById("finalApprovedList");
+      if (approved.length === 0) {
+        appList.innerHTML = `<div style="font-size:13px; color:var(--warn); background:var(--warn-soft); padding:10px; border-radius:10px;">Bạn chưa duyệt việc nào. Hãy bấm "Quay lại sửa ở Inbox" nếu muốn đặt nhắc.</div>`;
+      } else {
+        appList.innerHTML = approved.map(t => `
+          <div class="raw-item" style="background:var(--success-soft); border-color:var(--success-border);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <div style="font-weight:700; font-size:14px;">🔔 ${escapeHtml(t.title)}</div>
+                <div style="font-size:12px; color:var(--success); margin-top:3px;">
+                  Nhắc lúc: <strong>${escapeHtml(t.deadline || "Chưa đặt giờ cụ thể (lưu vào danh sách)")}</strong>
+                </div>
+              </div>
+              <button class="btn btn-outline" style="padding:4px 8px; font-size:12px;" onclick="unapproveFromResult('${t.id}')">Hoàn tác</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const ignList = document.getElementById("finalIgnoredList");
+      if (ignored.length === 0) {
+        ignList.innerHTML = `<div style="font-size:13px; color:var(--subtle);">Không có mục nào bị bỏ qua.</div>`;
+      } else {
+        ignList.innerHTML = ignored.map(item => `
+          <div class="raw-item" style="background:var(--surface-soft);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span style="font-size:13px; color:var(--muted);">${escapeHtml(item.title)}</span>
+              ${item.isNoise
+                ? `<button class="btn btn-outline" style="padding:4px 8px; font-size:12px;" onclick="restoreNoiseFromResult('${item.id}')">Khôi phục</button>`
+                : `<button class="btn btn-outline" style="padding:4px 8px; font-size:12px;" onclick="restoreAndApprove('${item.id}')">Khôi phục</button>`
+              }
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function render() {
+      document.getElementById("screen1").classList.toggle("hidden", state.screen !== 1);
+      document.getElementById("screen2").classList.toggle("hidden", state.screen !== 2);
+      document.getElementById("screen3").classList.toggle("hidden", state.screen !== 3);
+
+      document.getElementById("bottomBar1").classList.toggle("hidden", state.screen !== 1);
+      document.getElementById("bottomBar2").classList.toggle("hidden", state.screen !== 2);
+
+      const labels = {
+        1: "Màn 1/3 · Dữ liệu lưu vội trong ngày",
+        2: "Màn 2/3 · Inbox Cuối Ngày (20:00)",
+        3: "Màn 3/3 · Lịch nhắc đã bật"
+      };
+      document.getElementById("stepIndicator").textContent = labels[state.screen];
+
+      if (state.screen === 1) renderScreen1();
+      if (state.screen === 2) renderScreen2();
+      if (state.screen === 3) renderScreen3();
+    }
+
+    function goToScreen(n) {
+      state.screen = n;
+      state.editingId = null;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function pushUndo(snapshot, message) {
+      state.undoStack.push(JSON.stringify(snapshot));
+      showToast(message);
+    }
+
+    function snapshotState() {
+      return {
+        tasks: JSON.parse(JSON.stringify(state.tasks)),
+        noiseItems: JSON.parse(JSON.stringify(state.noiseItems)),
+      };
+    }
+
+    function performUndo() {
+      if (state.undoStack.length === 0) return;
+      const prev = JSON.parse(state.undoStack.pop());
+      state.tasks = prev.tasks;
+      state.noiseItems = prev.noiseItems;
+      hideToast();
+      render();
+    }
+
+    function toggleApprove(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      if (t.status !== "approved" && !t.deadline) {
+        // Ask user to pick a time when missing deadline (Don't Act automatically)
+        state.editingId = id;
+        render();
+        showToast("Mục này chưa có giờ — hãy chọn hoặc nhập hạn trước khi duyệt.");
+        return;
+      }
+      pushUndo(snapshotState(), t.status === "approved" ? `Đã bỏ duyệt "${t.title}"` : `Đã duyệt "${t.title}"`);
+      t.status = t.status === "approved" ? "pending" : "approved";
+      render();
+    }
+
+    function startEdit(id) {
+      state.editingId = id;
+      render();
+    }
+
+    function cancelEdit() {
+      state.editingId = null;
+      render();
+    }
+
+    function applyQuickDeadline(id, val) {
+      if (!val) return;
+      const input = document.getElementById(`edit-deadline-${id}`);
+      if (input) input.value = val;
+    }
+
+    function saveEdit(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      const newTitle = document.getElementById(`edit-title-${id}`).value.trim();
+      const newDeadline = document.getElementById(`edit-deadline-${id}`).value.trim();
+      pushUndo(snapshotState(), `Đã sửa "${t.title}"`);
+      if (newTitle) t.title = newTitle;
+      t.deadline = newDeadline;
+      if (newDeadline) {
+        t.status = "approved";
+      }
+      state.editingId = null;
+      render();
+    }
+
+    function rejectTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      pushUndo(snapshotState(), `Đã bỏ qua "${t.title}"`);
+      t.status = "rejected";
+      render();
+    }
+
+    function restoreTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      pushUndo(snapshotState(), `Đã khôi phục "${t.title}"`);
+      t.status = "pending";
+      render();
+    }
+
+    function toggleNoise() {
+      state.noiseExpanded = !state.noiseExpanded;
+      render();
+    }
+
+    function restoreNoise(noiseId) {
+      const n = state.noiseItems.find(x => x.id === noiseId);
+      if (!n) return;
+      pushUndo(snapshotState(), `Đã khôi phục "${n.title}" thành việc cần làm`);
+      n.restored = true;
+      state.tasks.push({
+        id: "t-restored-" + Date.now(),
+        rawId: n.rawId,
+        title: n.title,
+        deadline: "",
+        confidence: "low",
+        confidenceLabel: "Khôi phục thủ công — chưa rõ giờ",
+        evidence: "Bạn tự khôi phục từ mục AI đã lọc nhiễu.",
+        status: "pending",
+      });
+      render();
+    }
+
+    function unapproveFromResult(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      pushUndo(snapshotState(), `Đã hoàn tác lịch nhắc "${t.title}"`);
+      t.status = "pending";
+      render();
+    }
+
+    function restoreAndApprove(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      pushUndo(snapshotState(), `Đã đưa "${t.title}" lại danh sách chờ`);
+      t.status = "pending";
+      goToScreen(2);
+    }
+
+    function restoreNoiseFromResult(noiseId) {
+      restoreNoise(noiseId);
+      goToScreen(2);
+    }
+
+    function openSourceModal(rawId) {
+      const raw = RAW_ITEMS.find(r => r.id === rawId);
+      if (!raw) return;
+      document.getElementById("sourceModalTitle").textContent = `${raw.type} · Hôm nay ${raw.time}`;
+      document.getElementById("sourceModalBody").innerHTML = renderRawMock(raw);
+      document.getElementById("sourceModal").classList.remove("hidden");
+    }
+
+    function openRawModal() {
+      document.getElementById("rawModalList").innerHTML = RAW_ITEMS.map(item => `
+        <div class="raw-item">
+          <div class="raw-meta">
+            <span class="raw-type">${item.type}</span>
+            <span>${item.time}</span>
+          </div>
+          ${renderRawMock(item)}
+        </div>
+      `).join("");
+      document.getElementById("rawModal").classList.remove("hidden");
+    }
+
+    function openManualModal() {
+      document.getElementById("manualTitle").value = "";
+      document.getElementById("manualDeadline").value = "";
+      document.getElementById("manualModal").classList.remove("hidden");
+    }
+
+    function addManualTask() {
+      const title = document.getElementById("manualTitle").value.trim();
+      const deadline = document.getElementById("manualDeadline").value.trim();
+      if (!title) return;
+      pushUndo(snapshotState(), `Đã tạo thủ công "${title}"`);
+      state.tasks.unshift({
+        id: "t-manual-" + Date.now(),
+        rawId: null,
+        title,
+        deadline,
+        confidence: "high",
+        confidenceLabel: "Tạo thủ công bởi bạn",
+        evidence: "Bạn tự thêm trực tiếp (không qua AI).",
+        status: "approved",
+      });
+      closeModal("manualModal");
+      render();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("undoToast");
+      document.getElementById("undoMsg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 6000);
+    }
+
+    function hideToast() {
+      document.getElementById("undoToast").classList.add("hidden");
+    }
+
+    function resetPrototype() {
+      state = createInitialState();
+      hideToast();
+      closeModal("sourceModal");
+      closeModal("manualModal");
+      closeModal("rawModal");
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    render();
+  </script>
+</body>
+</html>
