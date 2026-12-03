@@ -1,20 +1,13 @@
 # AI Support Log — Nhóm SuongMai
 
-> Nhật ký ghi nhận trung thực, minh bạch việc sử dụng công cụ AI của cả nhóm trong Lab Ngày 19 (ai dùng, dùng vào việc gì, hiệu quả ra sao và nhóm đã tự tay kiểm tra/sửa những lỗi nào của AI).
+> Nhật ký ghi nhận minh bạch việc sử dụng AI trong Lab Ngày 19, tập trung vào **3 khâu**: **(1) Tạo khung repo**, **(2) Gen prototype** và **(3) Viết tài liệu**.
 
 ---
 
-## 1. Bảng nhật ký sử dụng AI theo thành viên
+## 1. Bảng nhật ký sử dụng AI
 
-| Thành viên (Họ tên & Mã HV) | Công cụ AI đã dùng | Mục đích / Khâu sử dụng | Mức độ hiệu quả | Những điểm sai sót của AI & Cách thành viên tự sửa |
-| :--- | :--- | :--- | :--- | :--- |
-| `[Thành viên 1 — Mã HV 1]` | `[VD: ChatGPT / Claude / Cursor / Figma AI]` | `[VD: Tạo dữ liệu mẫu, code micro-prototype Option A]` | `[...]` | `[VD: AI tự thêm tính năng ngoài phạm vi, thiếu nút Undo → Đã tự tay bỏ bớt và thêm nút hoàn tác]` |
-| `[Thành viên 2 — Mã HV 2]` | `[...]` | `[...]` | `[...]` | `[...]` |
-| `[Thành viên 3 — Mã HV 3]` | `[...]` | `[...]` | `[...]` | `[...]` |
-
----
-
-## 2. Tổng kết chung của nhóm
-- **Khâu AI hỗ trợ hiệu quả nhất:** `[...]`
-- **Rủi ro / Sai sót phổ biến của AI nhóm gặp phải:** `[...]`
-- **Cam kết kiểm chứng:** Nhóm xác nhận mọi dữ kiện phỏng vấn, quan sát phiên test và quyết định Next Change đều dựa trên người dùng thật, không dùng AI bịa đặt dữ liệu kiểm thử.
+| Khâu sử dụng AI | Thành viên & Công cụ | AI đã hỗ trợ gì | Những điểm sai sót của AI & Cách tự chỉnh sửa |
+| :--- | :--- | :--- | :--- |
+| **1. Tạo khung repo** | Nguyễn Thành Tâm (`2A202603933`) — **Antigravity (Gemini)** | Khởi tạo đúng cấu trúc tệp nộp bài (`TEAM.md`, `README.md`, `three-option-design-sheet.md`, `prototype-link.md`, `prototype-feedback-*.md`, `group-feedback-synthesis.md`, `ai-support-log.md`). | AI tự điền sẵn nội dung/link giả định vào `prototype-link.md` → tự yêu cầu xoá về pattern sạch rồi mới điền link và phân công thật. |
+| **2. Gen prototype** | Nguyễn Thành Tâm (`2A202603933`) — **Google Stitch** & **Antigravity (Gemini)** | Gen giao diện tương tác cho micro-prototype theo bộ 5 mẩu dữ liệu dùng chung. | Thiết kế Option A ban đầu của AI hơi nhiều bước cho người đang bận → tự phản biện rút gọn về 1 chạm tại chỗ; kiểm tra và tách đúng mã Option A (tránh trùng nhầm sang Option C). |
+| **3. Viết tài liệu** | Nguyễn Thành Tâm (`2A202603933`) — **Antigravity (Gemini)** | Tổng hợp dữ kiện từ Ngày 17 để viết nháp tài liệu Chặng 1 (Hypothesis Problem 5 thành tố, JTBD), Chặng 2 (Comparison Contract), Chặng 3 (Human–AI Decision Table) và chuẩn hoá ghi chép phiên test. | Trực tiếp rà soát lại toàn bộ lập luận, giữ đúng bằng chứng thật từ Ngày 17 và tự chạy kiểm thử trên người dùng thật (không để AI bịa dữ liệu quan sát). |

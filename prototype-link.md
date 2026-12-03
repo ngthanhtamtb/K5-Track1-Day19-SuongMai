@@ -1,37 +1,20 @@
 # Prototype Links — Nhóm SuongMai
 
 > **Lưu ý kiểm tra (Pre-flight Checklist):**  
-> Tất cả đường link dưới đây phải được bật quyền truy cập công khai (**Anyone with the link can view**) để Giảng viên, Trợ giảng và người dùng thử nghiệm có thể tự mở và thao tác trực tiếp.
+> Tất cả đường link dưới đây phải được mở quyền truy cập công khai (**Anyone with the link can view**, không yêu cầu đăng nhập) để Giảng viên, Trợ giảng và cả 3 người dùng thử nghiệm đều tự mở và hoàn thành cùng một nhiệm vụ mẫu qua cả A, B, C.
 
 ---
 
-## Nhiệm vụ mẫu & Dữ liệu dùng chung (70% Invariants cho cả A, B, C)
-- **Nhiệm vụ mẫu (Test Task):** *"Dưới đây là 5 mẩu thông tin bạn đã lưu vội trong ngày hôm nay (gồm ảnh chụp màn hình và ghi chú ngắn). Bạn hãy kiểm tra để tách đúng các việc thật sự cần làm, chỉnh lại hạn nhắc cho phù hợp và loại bỏ những mẩu không phải việc cần làm."*
-- **5 mẩu dữ liệu dùng chung:**
-  1. Ảnh chụp tin nhắn Zalo: *"Lớp nhớ nộp bài tập nhóm track 1 trước 21:00 thứ Sáu nhé"*
-  2. Ảnh chụp slide bài giảng (nhiễu — không phải việc cần làm)
-  3. Ghi chú chữ: *"Đóng tiền điện tháng này, mã KH: PE012345"*
-  4. Tin nhắn tự gửi: *"Fix API login với team, task tuần này"*
-  5. Ghi chú trên lớp: *"Tìm hiểu thêm về mô hình Human-in-the-loop"*
+## Nhiệm vụ mẫu dùng chung cho cả A, B, C
+> *"Dưới đây là 5 mẩu thông tin bạn đã lưu vội trong ngày hôm nay (gồm ảnh chụp màn hình và ghi chú ngắn). Bạn hãy kiểm tra để tách đúng các việc thật sự cần làm, chỉnh lại hạn nhắc cho phù hợp và loại bỏ những mẩu không phải việc cần làm."*
 
 ---
 
-## Danh sách link 3 Micro-Prototypes
+## Phân công 3 Micro-Prototypes (Mỗi thành viên 1 Option)
+- **Link dự án Google Stitch chung (gồm cả 3 Option A, B, C):** https://stitch.google.com/projects/11634378402270337286
 
-### Option A — `[Tên ngắn của Option A]`
-- **Link trải nghiệm:** `[Dán URL Prototype A]`
-- **Công cụ dựng:** `[VD: Figma / v0 / Lovable / HTML-JS / ...]`
-- **Trạng thái quyền truy cập:** `[ ] Đã mở Anyone with the link can view`
-- **Người phụ trách:** `[Họ tên — Mã HV]`
-
-### Option B — `[Tên ngắn của Option B]`
-- **Link trải nghiệm:** `[Dán URL Prototype B]`
-- **Công cụ dựng:** `[VD: Figma / v0 / Lovable / HTML-JS / ...]`
-- **Trạng thái quyền truy cập:** `[ ] Đã mở Anyone with the link can view`
-- **Người phụ trách:** `[Họ tên — Mã HV]`
-
-### Option C — `[Tên ngắn của Option C]`
-- **Link trải nghiệm:** `[Dán URL Prototype C]`
-- **Công cụ dựng:** `[VD: Figma / v0 / Lovable / HTML-JS / ...]`
-- **Trạng thái quyền truy cập:** `[ ] Đã mở Anyone with the link can view`
-- **Người phụ trách:** `[Họ tên — Mã HV]`
+| Phương án | Thành viên phụ trách (Họ tên & Mã HV) | Công cụ dựng | Link trải nghiệm / Mã nguồn | Quyền truy cập |
+| :--- | :--- | :--- | :--- | :--- |
+| **Option A** | Nguyễn Thành Tâm — `2A202603933` | Google Stitch + HTML/JS | [Stitch Project](https://stitch.google.com/projects/11634378402270337286) · [prototypes/option-a.html](./prototypes/option-a.html) | `[ ] Anyone with the link can view` |
+| **Option B** | Lê Tuấn Đạt — `2A202603949` | Google Stitch + HTML/JS | [Stitch Project](https://stitch.google.com/projects/11634378402270337286) · [prototypes/option-b.html](./prototypes/option-b.html) | `[ ] Anyone with the link can view` |
+| **Option C** | Đỗ Thanh Mai — `2A202603862` | Google Stitch + HTML/JS | [Stitch Project](https://stitch.google.com/projects/11634378402270337286) · [prototypes/option-c.html](./prototypes/option-c.html) | `[ ] Anyone with the link can view` |

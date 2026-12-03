@@ -42,23 +42,23 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 
 | Phương án | Cơ chế hoạt động & Mức độ tự trị Người–AI | Link trải nghiệm Prototype |
 | :--- | :--- | :--- |
-| **Option A — User-Led + In-line Assist** *(Tự trị thấp)* | Người dùng tự đánh dấu việc cần làm và chủ động bấm gọi AI khi cần trích xuất nội dung/hạn từ ảnh hoặc ghi chú. | `[Link Prototype A]` |
-| **Option B — Inbox Cuối Ngày Co-Creation** *(Tự trị trung bình)* | Hệ thống gom ghi chú/ảnh trong ngày vào hàng đợi 20:00; AI soạn sẵn bản nháp việc & hạn để người dùng duyệt/sửa trước khi đặt nhắc. | `[Link Prototype B]` |
-| **Option C — Autonomous Realtime Agent** *(Tự trị cao)* | AI tự động quét realtime khi có ghi chú/ảnh mới, tự tạo việc & đặt lịch nhắc; đẩy các mục mơ hồ sang *Human Escalation* để người dùng giám sát/hoàn tác. | `[Link Prototype C]` |
+| **Option A — User-Led + In-line Assist** *(Tự trị thấp)* | Người dùng tự đánh dấu việc cần làm và chủ động bấm gọi AI khi cần trích xuất nội dung/hạn từ ảnh hoặc ghi chú. | [Stitch Project](https://stitch.google.com/projects/11634378402270337286) · [option-a.html](./prototypes/option-a.html) |
+| **Option B — Inbox Cuối Ngày Co-Creation** *(Tự trị trung bình)* | Hệ thống gom ghi chú/ảnh trong ngày vào hàng đợi 20:00; AI soạn sẵn bản nháp việc & hạn để người dùng duyệt/sửa trước khi đặt nhắc. | [Stitch Project](https://stitch.google.com/projects/11634378402270337286) · [option-b.html](./prototypes/option-b.html) |
+| **Option C — Autonomous Realtime Agent** *(Tự trị cao)* | AI tự động quét realtime khi có ghi chú/ảnh mới, tự tạo việc & đặt lịch nhắc; đẩy các mục mơ hồ sang *Human Escalation* để người dùng giám sát/hoàn tác. | [Stitch Project](https://stitch.google.com/projects/11634378402270337286) · [option-c.html](./prototypes/option-c.html) |
 
 ---
 
 ## 4. Đóng góp của từng thành viên
 *(Mỗi thành viên viết 1 đoạn rõ ràng: Họ tên, Mã học viên, Option phụ trách, đóng góp vào Human–AI Decision Table và việc hỗ trợ đồng đội)*
 
-- **Đỗ Thanh Mai — `2A202603862`:**  
-  `[Phụ trách Option ..., đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`
+- **Nguyễn Thành Tâm — `2A202603933`:**  
+  Phụ trách **Option A (User-Led + In-line Assist)**; `[đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`.
 
 - **Lê Tuấn Đạt — `2A202603949`:**  
-  `[Phụ trách Option ..., đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`
+  Phụ trách **Option B (Inbox Cuối Ngày Co-Creation)**; `[đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`.
 
-- **Nguyễn Thành Tâm — `2A202603933`:**  
-  `[Phụ trách Option ..., đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`
+- **Đỗ Thanh Mai — `2A202603862`:**  
+  Phụ trách **Option C (Autonomous Realtime Agent)**; `[đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`.
 
 ---
 
@@ -68,7 +68,7 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 ### Tóm tắt 3 phiên kiểm thử độc lập
 - **Phiên 1 (Điều phối: `[Họ tên / Mã HV 1]`):** `[Tóm tắt dữ kiện quan sát chính từ người dùng 1]`
 - **Phiên 2 (Điều phối: `[Họ tên / Mã HV 2]`):** `[Tóm tắt dữ kiện quan sát chính từ người dùng 2]`
-- **Phiên 3 (Điều phối: `[Họ tên / Mã HV 3]`):** `[Tóm tắt dữ kiện quan sát chính từ người dùng 3]`
+- **Phiên 3 (Điều phối: Nguyễn Thành Tâm — `2A202603933` · Người thử: Trịnh Gia Huy):** Ở Option A, người dùng thử đi thử lại *"AI đọc hộ"* và *"Xoá gợi ý"* để kiểm chứng cơ chế, xem *"Không phải việc"* rồi đọc hướng dẫn minh chứng ở màn thông báo. Ở Option B, người dùng điền ngay vào các ô hạn còn trống, duyệt toàn bộ checklist rồi đặt lịch nhanh. Ở Option C, người dùng bị khựng trước nhiều nút chọn giờ, không hiểu một số lịch ở tab *"Đã đặt"* từ đâu ra nên chuyển qua lại 2 màn để đối chiếu lệch/mất rồi bấm Hoàn tác. Kết luận phiên: **thích UI hiện hết đầu việc của B nhưng muốn tính năng tự đặt lịch của C**.
 
 ### Bảng tổng hợp 3 phiên
 | Tiêu chí quan sát | Option A | Option B | Option C |
@@ -86,6 +86,7 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 ## 6. AI Support Log
 *(Xem nhật ký chi tiết tại [ai-support-log.md](./ai-support-log.md))*
 
-- **Các công cụ AI đã sử dụng & Người dùng:** `[VD: ChatGPT, Claude, Cursor, Figma AI... — ghi rõ thành viên nào dùng]`
-- **Khâu AI hỗ trợ hiệu quả:** `[...]`
-- **Những điểm sai sót của AI mà nhóm đã tự tay chỉnh sửa:** `[...]`
+- **Nguyễn Thành Tâm (`2A202603933`)** sử dụng **Antigravity (Gemini)** và **Google Stitch** vào **3 khâu chính**:
+  1. **Tạo khung repo:** Khởi tạo cấu trúc tệp chuẩn theo rubric nộp bài. *(Tự sửa: xoá các link/nội dung AI điền sẵn trong `prototype-link.md` để giữ đúng pattern trước khi tự điền phân công thật).*
+  2. **Gen prototype:** Dùng Google Stitch và Antigravity để gen giao diện tương tác cho micro-prototype theo bộ 5 mẩu dữ liệu dùng chung. *(Tự sửa: phản biện rút gọn Option A từ nhiều bước về 1 chạm tại chỗ và tách đúng mã Option A tránh trùng nhầm Option C).*
+  3. **Viết tài liệu:** Tổng hợp dữ kiện từ Ngày 17 để soạn thảo Chặng 1–3 (`Hypothesis Problem`, `Comparison Contract`, `Human–AI Decision Table`) và chuẩn hoá báo cáo. *(Tự kiểm chứng: rà soát lại toàn bộ lập luận và tự chạy kiểm thử trên người dùng thật, không dùng AI bịa dữ liệu quan sát).*
