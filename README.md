@@ -42,9 +42,9 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 
 | Phương án | Cơ chế hoạt động & Mức độ tự trị Người–AI | Link trải nghiệm Prototype |
 | :--- | :--- | :--- |
-| **Option A** | `[Mô tả ngắn gọn cơ chế Option A]` | `[Link Prototype A]` |
-| **Option B** | `[Mô tả ngắn gọn cơ chế Option B]` | `[Link Prototype B]` |
-| **Option C** | `[Mô tả ngắn gọn cơ chế Option C]` | `[Link Prototype C]` |
+| **Option A — User-Led + In-line Assist** *(Tự trị thấp)* | Người dùng tự đánh dấu việc cần làm và chủ động bấm gọi AI khi cần trích xuất nội dung/hạn từ ảnh hoặc ghi chú. | `[Link Prototype A]` |
+| **Option B — Inbox Cuối Ngày Co-Creation** *(Tự trị trung bình)* | Hệ thống gom ghi chú/ảnh trong ngày vào hàng đợi 20:00; AI soạn sẵn bản nháp việc & hạn để người dùng duyệt/sửa trước khi đặt nhắc. | `[Link Prototype B]` |
+| **Option C — Autonomous Realtime Agent** *(Tự trị cao)* | AI tự động quét realtime khi có ghi chú/ảnh mới, tự tạo việc & đặt lịch nhắc; đẩy các mục mơ hồ sang *Human Escalation* để người dùng giám sát/hoàn tác. | `[Link Prototype C]` |
 
 ---
 
