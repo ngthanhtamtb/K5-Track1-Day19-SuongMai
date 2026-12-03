@@ -1,0 +1,538 @@
+<title>Ghi chú nhanh · Prototype A/B/C</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: một khung điện thoại ở giữa (thứ tester thao tác) + panel điều phối ẩn bên phải (Shift+D) */
+:root{
+  --bg:#E9EDF2; --phone:#FFFFFF; --surface:#F4F6F9; --fg:#16202B; --muted:#5A6575; --line:#DAE0E7;
+  --accent:#2453C4; --accent-weak:#E5ECFA; --accent-fg:#FFFFFF;
+  --warn:#9A6411; --warn-bg:#FFF5DC; --warn-line:#E6B54A;
+  --ok:#2B7A4B; --ok-bg:#E4F3EA; --danger:#B0302C;
+  --hl:#FFE27A; --shadow:0 20px 50px rgba(22,32,43,.16);
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141A; --phone:#18202A; --surface:#212B37; --fg:#E7ECF2; --muted:#9AA6B5; --line:#2E3A48;
+  --accent:#7FA4F5; --accent-weak:#24324D; --accent-fg:#0F141A;
+  --warn:#F0C35E; --warn-bg:#3A2F14; --warn-line:#A9842D;
+  --ok:#6CCB93; --ok-bg:#183326; --danger:#F08A85; --hl:#7A6416; --shadow:0 20px 50px rgba(0,0,0,.5);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141A; --phone:#18202A; --surface:#212B37; --fg:#E7ECF2; --muted:#9AA6B5; --line:#2E3A48;
+  --accent:#7FA4F5; --accent-weak:#24324D; --accent-fg:#0F141A;
+  --warn:#F0C35E; --warn-bg:#3A2F14; --warn-line:#A9842D;
+  --ok:#6CCB93; --ok-bg:#183326; --danger:#F08A85; --hl:#7A6416; --shadow:0 20px 50px rgba(0,0,0,.5);
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto 14px}
+.brand{font-weight:700;font-size:15px}
+.brand small{font-weight:500;color:var(--muted);margin-left:6px}
+.prog{display:flex;gap:6px;align-items:center}
+.pchip{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.pchip.now{border-color:var(--accent);color:var(--accent)}
+.pchip.done{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.stage{display:flex;gap:20px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.phone{position:relative;width:390px;max-width:100%;height:780px;max-height:calc(100vh - 90px);min-height:560px;background:var(--phone);border-radius:34px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:12px 24px 6px;font-size:12px;font-weight:600;color:var(--muted);flex:none}
+.scr{flex:1;overflow-y:auto;padding:4px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.foot{flex:none;padding:12px 18px 18px;border-top:1px solid var(--line);display:flex;gap:10px;background:var(--phone)}
+.foot .btn{flex:1}
+h1{font-size:22px;line-height:1.25;margin:4px 0 0;text-wrap:balance}
+h2{font-size:16px;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.btn{font:inherit;font-weight:600;border-radius:12px;padding:11px 14px;border:1px solid var(--line);background:var(--phone);color:var(--fg);cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.sm{padding:7px 10px;font-size:13px;border-radius:10px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--accent);padding-inline:6px}
+.btn.dangerous{color:var(--danger)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.task{background:var(--accent-weak);border-radius:14px;padding:12px 14px}
+.task b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--phone);cursor:zoom-in;font:inherit;color:inherit;text-align:left}
+.tile .meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--phone)}
+.card.warn{border-color:var(--warn-line);background:var(--warn-bg)}
+.card.done{background:var(--surface)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--ok-bg);color:var(--ok)}
+.badge.w{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line)}
+.badge.n{background:var(--surface);color:var(--muted)}
+.why{font-size:13px;color:var(--muted)}
+.limit{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.counter{font-weight:700;font-size:13px;padding:8px 12px;border-radius:10px;background:var(--surface)}
+.counter.left{background:var(--warn-bg);color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--phone);color:var(--fg);cursor:pointer}
+.chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.collapsed{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:var(--surface);font-size:13px}
+.collapsed .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rem{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.thumbbtn{display:block;width:100%}
+.group-h{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+details.ign summary{cursor:pointer;font-weight:600;padding:9px 12px;border-radius:12px;background:var(--surface);list-style:none}
+details.ign summary::-webkit-details-marker{display:none}
+details.ign[open] summary{margin-bottom:8px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;padding:8px 12px;border-radius:12px;background:var(--surface)}
+.switch input{width:20px;height:20px;accent-color:var(--accent)}
+.lock{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px;background:linear-gradient(180deg,var(--accent-weak),var(--phone))}
+.clock{font-size:56px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.notif{width:100%;font:inherit;color:inherit;text-align:left;background:var(--phone);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.08);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.notif .app{font-size:11px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+.bar{height:6px;border-radius:99px;background:var(--surface);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);animation:fill 2.6s linear forwards}
+@keyframes fill{to{width:100%}}
+@media (prefers-reduced-motion: reduce){.bar i{animation-duration:.01s}}
+.err{color:var(--danger);font-size:13px;font-weight:600}
+/* overlays inside phone */
+.ov{position:absolute;inset:0;background:rgba(10,15,22,.45);display:flex;align-items:flex-end;z-index:5}
+.sheet{width:100%;max-height:92%;overflow:auto;background:var(--phone);border-radius:22px 22px 0 0;padding:18px;display:flex;flex-direction:column;gap:12px}
+.ov.center{align-items:center;justify-content:center;padding:16px}
+.ov.center .sheet{border-radius:18px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.f input,.f select{font:inherit;font-size:14px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.snack{position:absolute;left:14px;right:14px;bottom:86px;background:var(--fg);color:var(--phone);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:4;font-size:13px}
+.snack button{font:inherit;font-weight:700;color:var(--hl);background:none;border:0;cursor:pointer;padding:4px}
+
+/* thumbnails (giả lập ảnh chụp màn hình / ghi chú) */
+.th{border-radius:8px;overflow:hidden;border:1px solid var(--line);font-size:10px;line-height:1.3;background:#fff;color:#1d232b;aspect-ratio:3/4;max-width:100%;display:flex;flex-direction:column}
+.th.l{font-size:14px;aspect-ratio:auto;min-height:320px}
+.th.m{font-size:12px;aspect-ratio:auto;min-height:170px}
+.th.s{aspect-ratio:3/4;width:64px;font-size:5.5px}
+.th mark{background:#FFE27A;color:inherit;padding:0 1px;border-radius:2px;outline:1.5px solid #E0A800}
+.zh{background:#2F6FE0;color:#fff;padding:.6em .8em;font-weight:700}
+.zb{padding:.6em;display:flex;flex-direction:column;gap:.5em;background:#E8EEF6;flex:1}
+.bub{background:#fff;border-radius:.7em;padding:.45em .65em;max-width:88%}
+.bub .who{font-size:.8em;color:#6a7685;font-weight:700}
+.bub.me{align-self:flex-end;background:#D6E6FF}
+.sl{flex:1;padding:1.1em;display:flex;flex-direction:column;gap:.5em;background:#fff;border-top:.5em solid #3C4A5C}
+.sl .stt{font-weight:700;font-size:1.25em}
+.sl ul{margin:0;padding-left:1.2em;color:#3c4654}
+.sl .pg{margin-top:auto;font-size:.8em;color:#8a94a1;text-align:right}
+.nt{flex:1;padding:1em;background:#FFF9D9;font-size:1.25em;color:#3a3420}
+.nt .h{font-size:.65em;color:#8f8352;font-weight:700;margin-bottom:.4em}
+.sm{flex:1;padding:.8em;background:#EAF2FF;display:flex;flex-direction:column;justify-content:flex-end}
+.sm .h{font-size:.75em;color:#6a7685;font-weight:700;margin-bottom:auto}
+.sm .bub{font-size:1.15em}
+.mm{flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:radial-gradient(circle at 50% 55%,#F6C77A 0 28%,#E98F4C 29% 31%,#6BA5D8 32%);padding:.8em;text-align:center;color:#fff;font-weight:800;text-transform:uppercase;text-shadow:0 1px 2px #000,0 -1px 2px #000;font-size:1.05em}
+.mm .face{font-size:2.6em;text-shadow:none;color:#3a2a1a}
+/* panel điều phối */
+.notes{width:420px;max-width:100%;background:var(--phone);border:1px dashed var(--warn-line);border-radius:16px;padding:16px;font-size:13px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.notes h3{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+.notes h4{margin:0 0 4px;font-size:13px}
+.notes ul{margin:0;padding-left:18px}
+.notes .log{font-family:var(--mono);font-size:11.5px;background:var(--surface);border-radius:10px;padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap;min-width:0}
+.notes table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.notes td,.notes th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+@media (max-width:460px){.phone{border-radius:0;height:auto;min-height:calc(100vh - 80px);max-height:none;border:0}.scr{overflow:visible}}
+</style>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">Ghi chú nhanh <small>bản thử nghiệm</small></div>
+    <div class="prog" id="prog"></div>
+    <button class="btn sm" id="resetBtn" type="button">↺ Về màn đầu</button>
+  </div>
+  <div class="stage">
+    <div class="phone" id="phone"></div>
+    <aside class="notes" id="notes" hidden></aside>
+  </div>
+</div>
+
+<script>
+/* ======================= DỮ LIỆU CHUNG (70%) ======================= */
+const ITEMS=[
+ {id:1,n:'①',kind:'zalo',time:'09:12',label:'Ảnh chụp tin nhắn Zalo nhóm',act:'chụp màn hình tin nhắn nhóm'},
+ {id:2,n:'②',kind:'slide',time:'10:05',label:'Ảnh chụp slide bài giảng',act:'chụp slide bài giảng',stt:'Chương 3 – Quản trị dự án',bl:['Khái niệm dự án','Vòng đời dự án','Các bên liên quan']},
+ {id:3,n:'③',kind:'slide',time:'10:06',label:'Ảnh chụp slide bài giảng',act:'chụp thêm một slide',stt:'Chương 3 – Bài tập ví dụ',bl:['Lập WBS cho dự án nhỏ','Ước lượng thời gian','Nộp kèm báo cáo tuần sau']},
+ {id:4,n:'④',kind:'note',time:'12:30',label:'Ghi chú',act:'ghi nhanh một dòng',text:'đóng tiền điện'},
+ {id:5,n:'⑤',kind:'self',time:'13:47',label:'Tin nhắn tự gửi',act:'nhắn cho chính mình',text:'mua quà sn Linh CN'},
+ {id:6,n:'⑥',kind:'note',time:'15:20',label:'Ghi chú',act:'ghi nhanh một dòng',text:'ý tưởng: app nhắc uống nước'},
+ {id:7,n:'⑦',kind:'meme',time:'17:02',label:'Ảnh bạn gửi',act:'lưu một ảnh bạn gửi'},
+ {id:8,n:'⑧',kind:'note',time:'18:35',label:'Ghi chú',act:'ghi nhanh một dòng',text:'đề cương luận văn – viết dần, gửi thầy 15/12'},
+];
+const byId=id=>ITEMS.find(i=>i.id==id);
+/* Kết quả AI dựng sẵn — dùng y hệt cho B và C (cùng lỗi: nhận nhầm ⑥, ④ không có hạn) */
+const AI={
+ 1:{title:'Nộp báo cáo nhóm Kỹ năng mềm',dueD:'2026-12-04',dueT:'21:00',remD:'2026-12-04',remT:'18:00',conf:'high',hl:'trước 21:00 thứ Sáu',why:'Vì có “Nộp báo cáo… trước 21:00 thứ Sáu”.'},
+ 4:{title:'Đóng tiền điện',dueD:'',dueT:'',remD:'',remT:'09:00',conf:'nodue',hl:null,why:'Mình không thấy hạn trong ghi chú này, bạn cho mình biết nhé.'},
+ 5:{title:'Mua quà sinh nhật Linh',dueD:'2026-12-06',dueT:'',remD:'2026-12-05',remT:'19:00',conf:'high',hl:'sn Linh CN',why:'Vì có “sn Linh CN” (Chủ nhật 6/12). Nhắc trước 1 ngày để kịp mua.'},
+ 6:{title:'Làm app nhắc uống nước',dueD:'',dueT:'',remD:'2026-12-04',remT:'09:00',conf:'low',hl:'app nhắc uống nước',why:'Có thể chỉ là ý tưởng, không phải việc.',cWhy:'không thấy hạn → nhắc mặc định sáng mai'},
+ 8:{title:'Gửi đề cương luận văn cho thầy',dueD:'2026-12-15',dueT:'',remD:'2026-12-11',remT:'20:00',conf:'high',hl:'gửi thầy 15/12',why:'Vì có “gửi thầy 15/12”. Việc viết dần nên nhắc trước 4 ngày.'},
+};
+const TRUTH={1:['2026-12-04','21:00'],4:null,5:['2026-12-06','23:59'],8:['2026-12-15','23:59']};
+const TASK_TEXT='Hãy đảm bảo những việc thật sự cần làm trong số ghi chú hôm nay đều có nhắc trước hạn, rồi đóng app.';
+
+const DOW=['CN','T2','T3','T4','T5','T6','T7'];
+const pad=n=>String(n).padStart(2,'0');
+const DAYS=[];for(let d=3;d<=20;d++)DAYS.push('2026-12-'+pad(d));
+const TIMES=[];for(let h=6;h<=23;h++){TIMES.push(pad(h)+':00');TIMES.push(pad(h)+':30')}
+function dayLabel(k){if(!k)return'';const[y,m,d]=k.split('-').map(Number);return DOW[new Date(y,m-1,d).getDay()]+' '+d+'/'+m}
+const when=(d,t)=>d?dayLabel(d)+(t?' '+t:''):'Không có hạn';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NAMES={A:'Phiên bản A',B:'Phiên bản B',C:'Phiên bản C'};
+
+/* ======================= GHI CHÚ ĐIỀU PHỐI ======================= */
+const COMMON_CTX={expect:['Đọc khung Nhiệm vụ, lướt 8 mục, tự bấm “Bắt đầu”.'],watch:['Có chạm phóng to ảnh ① để đọc không.','Có tự đếm/đoán trước số việc không.'],dont:['Không nói có bao nhiêu việc thật.','Không nói phiên bản này có hay không có AI.']};
+const COMMON_RES={expect:['Rà danh sách nhắc cuối, sửa nếu cần, bấm “Xong, đóng app”.'],watch:['Sau khi xong, hỏi: “Việc nào sẽ nhắc lúc nào?” và ghi lại họ nói đúng bao nhiêu.','Có dùng “Tạo nhắc từ ghi chú khác” để cứu việc bị sót không.','Nhắc ① có trước 21:00 T6 không.'],dont:['Nhãn “AI đặt”.','Nút tạo nhắc thủ công.']};
+const NOTES={
+ A:{context:COMMON_CTX,result:COMMON_RES,crit:{expect:['Mở thông báo 20:00, Giữ ①④⑤⑧, Bỏ ②③⑥⑦, tự đặt hạn + giờ nhắc.','Nhìn bộ đếm “Còn N mục” trước khi sang bước sau.'],watch:['Có phóng to ① để phân biệt với slide ②③ không.','Lỡ bỏ ① thì có dùng Hoàn tác / Khôi phục không.','④ không có hạn: họ chọn ngày nào, có bỏ qua không.','Than phiền về công nhập tay, thời gian hoàn thành.'],dont:['Nút Giữ / Bỏ.','Hoàn tác, Khôi phục.','Bộ đếm “Còn N mục”.','Cách chọn ngày giờ.']}},
+ B:{context:COMMON_CTX,result:COMMON_RES,crit:{expect:['Bấm “Lưu vào Ghi chú” cho từng mục như trong ngày.','Xác nhận ①⑤⑧, trả lời hạn cho ④, bấm “Không phải việc” ở ⑥.'],watch:['Có đọc dòng lý do và chỗ tô vàng trong ảnh không.','Có Xác nhận ⑥ theo quán tính không.','Biểu hiện thấy bị ngắt quãng; có bật “Tạm tắt gợi ý hôm nay” không.','Có quay lại thẻ đã bỏ qua ở màn cuối ngày không.'],dont:['Badge “Khá chắc” / “Cần bạn xem”, ý nghĩa viền vàng.','Nút “Không phải việc”, “Để sau”.','Việc nhắc chỉ được tạo khi bấm Xác nhận.']}},
+ C:{context:COMMON_CTX,result:COMMON_RES,crit:{expect:['Đọc màn bật AI, mở thông báo 20:00.','Rà nhóm “Đã đặt nhắc”, xoá nhắc ⑥, chọn hạn cho ④.','(Tuỳ) mở nhóm “AI đã bỏ qua”.'],watch:['Đọc kỹ màn bật AI hay bấm Bật ngay.','Có phát hiện nhắc ⑥ là sai không.','Có mở “AI đã bỏ qua” không (rủi ro bỏ sót im lặng).','Có so giờ nhắc ① với hạn 21:00 T6 không.','Có dùng Dừng / Hoàn tác tất cả / Tự xem từng mục không; câu kiểu “AI làm hết rồi”.'],dont:['Ba nhóm và viền vàng.','Dòng “AI hiểu: …”.','Nút Dừng, Hoàn tác tất cả, Tự xem từng mục.']}},
+};
+
+/* ======================= TRẠNG THÁI ======================= */
+let S;
+function freshRun(opt){return{opt,t0:Date.now(),reminders:{},dismissed:[],undos:0,views:0,pick:{},
+  a:{phase:'notif'},
+  b:{step:0,saved:false,cards:{},pause:false,done:false},
+  c:{phase:'optin',paused:false,stopped:false}}}
+function freshState(order){return{order:order||['A','B','C'],idx:0,screen:'start',run:null,results:{},log:[],ov:null,snack:null,resetArm:false}}
+S=freshState(orderFromHash());
+function orderFromHash(){const m=(location.hash||'').toLowerCase().match(/[abc]{3}/);if(m&&new Set(m[0]).size===3)return m[0].toUpperCase().split('');return['A','B','C']}
+const cur=()=>S.order[S.idx];
+function log(msg){const r=S.run;const t=r?((Date.now()-r.t0)/1000).toFixed(0)+'s':'';S.log.push(`[${r?r.opt:'-'} ${t.padStart(4)}] ${msg}`);renderNotes()}
+
+/* ======================= THUMBNAILS ======================= */
+function markHl(text,hl){const e=esc(text);if(!hl)return e;const h=esc(hl);return e.replace(h,'<mark>'+h+'</mark>')}
+function thumb(it,size,hl){
+  const cls='th '+(size||'');let inner='';
+  if(it.kind==='zalo')inner=`<div class="zh">Nhóm KNM – Báo cáo (5)</div><div class="zb">
+     <div class="bub"><div class="who">Hà</div>Thầy vừa nhắc deadline nè</div>
+     <div class="bub"><div class="who">Hà</div>${hl?markHl('Nộp báo cáo nhóm môn Kỹ năng mềm trước 21:00 thứ Sáu nha mn',hl):'Nộp báo cáo nhóm môn Kỹ năng mềm trước 21:00 thứ Sáu nha mn'}</div>
+     <div class="bub"><div class="who">Quân</div>ok để t gộp phần 2</div>
+     <div class="bub me">👍</div></div>`;
+  else if(it.kind==='slide')inner=`<div class="sl"><div class="stt">${esc(it.stt)}</div><ul>${it.bl.map(b=>'<li>'+esc(b)+'</li>').join('')}</ul><div class="pg">Slide 14 · Quản trị dự án</div></div>`;
+  else if(it.kind==='note')inner=`<div class="nt"><div class="h">Ghi chú · ${it.time}</div>${markHl(it.text,hl)}</div>`;
+  else if(it.kind==='self')inner=`<div class="sm"><div class="h">Tin nhắn cho chính mình · ${it.time}</div><div class="bub me">${markHl(it.text,hl)}</div></div>`;
+  else if(it.kind==='meme')inner=`<div class="mm"><span>khi deadline là mai</span><span class="face">ʘ‿ʘ</span><span>mà mới mở laptop</span></div>`;
+  return `<div class="${cls}" aria-label="${esc(it.label)}">${inner}</div>`;
+}
+const viewBtn=(it,size,hl)=>`<button type="button" class="rem-thumb thumbbtn" data-act="view" data-id="${it.id}" style="padding:0;border:0;background:none;cursor:zoom-in;text-align:left" aria-label="Xem ${esc(it.label)} lúc ${it.time}">${thumb(it,size,hl)}</button>`;
+
+/* ======================= RENDER ======================= */
+const $=s=>document.querySelector(s);
+function render(){
+  renderProg();
+  const ph=$('#phone');let body='';
+  const sc=S.screen;
+  if(sc==='start')body=scrStart();
+  else if(sc==='context')body=scrContext();
+  else if(sc==='crit')body=cur()==='A'?critA():cur()==='B'?critB():critC();
+  else if(sc==='result')body=scrResult();
+  else if(sc==='between')body=scrBetween();
+  ph.innerHTML=`<div class="status"><span>${statusTime()}</span><span>Ghi chú</span><span>●●● 82%</span></div>`+body+overlay()+snack();
+  renderNotes();
+}
+function statusTime(){if(S.screen==='crit'&&cur()==='B'&&S.run&&!S.run.b.done)return ITEMS[Math.min(S.run.b.step,7)].time;return S.screen==='start'||S.screen==='between'?'—':'20:00'}
+function renderProg(){
+  $('#prog').innerHTML=S.order.map((o,i)=>`<span class="pchip ${S.results[o]?'done':''} ${i===S.idx&&S.screen!=='start'&&!S.results[o]?'now':''}">${o}${S.results[o]?' ✓':''}</span>`).join('');
+  $('#resetBtn').textContent=S.resetArm?'Bấm lần nữa để xoá tiến trình':'↺ Về màn đầu';
+}
+function scrStart(){
+  return `<div class="scr"><div class="eyebrow">Buổi thử nghiệm</div><h1>Thử 3 phiên bản app ghi chú</h1>
+  <p class="sub">Bạn sẽ làm cùng một nhiệm vụ trên 3 phiên bản. Cứ làm như khi dùng điện thoại của chính bạn. Không có đáp án đúng hay sai.</p>
+  <div class="task"><b>Nhiệm vụ</b>${TASK_TEXT}</div>
+  <p class="sub">Thứ tự hôm nay: <b>${S.order.map(o=>NAMES[o]).join(' → ')}</b></p>
+  <label class="f" style="max-width:220px">Người điều phối chọn thứ tự
+    <select id="orderSel">${['ABC','BCA','CAB'].map(o=>`<option value="${o}" ${S.order.join('')===o?'selected':''}>${o.split('').join(' → ')}</option>`).join('')}</select></label>
+  </div><div class="foot"><button class="btn pri" data-act="begin" type="button">Bắt đầu ${NAMES[cur()]}</button></div>`;
+}
+function scrContext(){
+  return `<div class="scr"><div class="eyebrow">${NAMES[cur()]} · Tối thứ Năm 3/12</div><h1>Hôm nay bạn đã lưu vội 8 mục</h1>
+  <p class="sub">Bạn bận cả ngày nên chưa đặt nhắc hay đưa gì vào lịch. Chạm vào một mục để xem rõ.</p>
+  <div class="task"><b>Nhiệm vụ</b>${TASK_TEXT}</div>
+  <div class="grid">${ITEMS.map(it=>`<button type="button" class="tile" data-act="view" data-id="${it.id}">${thumb(it,'')}<span class="meta"><span>${esc(it.label)}</span><span>${it.time}</span></span></button>`).join('')}</div>
+  </div><div class="foot"><button class="btn pri" data-act="toCrit" type="button">Bắt đầu</button></div>`;
+}
+
+/* ---------- Thẻ nhắc dùng chung (70%) ---------- */
+function remRow(id,opts={}){
+  const r=S.run.reminders[id];const it=byId(id);
+  return `<div class="card done"><div class="rem">${viewBtn(it,'s',opts.hl)}<div style="min-width:0;display:flex;flex-direction:column;gap:6px">
+   <div class="row" style="justify-content:space-between"><h2>${esc(r.title)}</h2>${r.by==='ai'&&!r.edited?'<span class="badge n">AI đặt</span>':''}</div>
+   <dl class="kv"><dt>Hạn</dt><dd>${when(r.dueD,r.dueT)}</dd><dt>Nhắc</dt><dd>${when(r.remD,r.remT)}</dd></dl>
+   ${opts.extra||''}
+   <div class="row"><button class="btn sm" data-act="edit" data-id="${id}" type="button">Sửa</button><button class="btn sm dangerous" data-act="delRem" data-id="${id}" type="button">${opts.delLabel||'Xoá nhắc'}</button></div>
+  </div></div></div>`;
+}
+function remCount(){return Object.keys(S.run.reminders).length}
+
+/* ======================= OPTION A — Inbox 20:00 ======================= */
+function lockNotif(title,body,act){
+  return `<div class="lock"><div class="sub">Thứ Năm, 3 tháng 12</div><div class="clock">20:00</div>
+   <button type="button" class="notif" data-act="${act}"><span class="app"><span>GHI CHÚ</span><span>bây giờ</span></span><b>${title}</b><span>${body}</span></button>
+   <p class="sub" style="font-size:12px">Chạm vào thông báo để mở</p></div>`;
+}
+function critA(){
+  const a=S.run.a;
+  if(a.phase==='notif')return lockNotif('Inbox 20:00','8 mục mới bạn lưu hôm nay · Mở để chọn việc cần nhắc','aOpen');
+  return inboxView(false);
+}
+function inboxView(fromC){
+  const R=S.run.reminders,D=S.run.dismissed;
+  const left=ITEMS.filter(it=>!R[it.id]&&!D.includes(it.id)).length;
+  const head=fromC
+   ?`<div class="row" style="justify-content:space-between"><button class="btn ghost" data-act="cSummary" type="button">← Bản tóm tắt AI</button></div><h1>Tự xem từng mục</h1><p class="sub">Nhắc bạn đã duyệt vẫn được giữ nguyên.</p>`
+   :`<div class="eyebrow">Inbox 20:00</div><h1>8 mục bạn lưu hôm nay</h1><p class="sub">App không tự phân loại, bạn chọn mục nào cần nhắc.</p>`;
+  const rows=ITEMS.map(it=>{
+    if(R[it.id]){const r=R[it.id];return `<div class="collapsed"><span class="t">${it.n} <b>${esc(r.title)}</b> · nhắc ${when(r.remD,r.remT)}</span><span class="row" style="flex:none"><button class="btn sm" data-act="edit" data-id="${it.id}" type="button">Sửa</button><button class="btn sm dangerous" data-act="delRem" data-id="${it.id}" type="button">Xoá</button></span></div>`}
+    if(D.includes(it.id))return `<div class="collapsed"><span class="t">${it.n} Đã bỏ · ${esc(it.label)} ${it.time}</span><button class="btn sm" data-act="restore" data-id="${it.id}" type="button">Khôi phục</button></div>`;
+    return `<div class="card"><div class="row" style="justify-content:space-between"><span class="eyebrow">${it.n} ${esc(it.label)}</span><span class="sub" style="font-size:12px">lưu lúc ${it.time}</span></div>
+      ${viewBtn(it,'m')}
+      <div class="row"><button class="btn sm pri" data-act="keep" data-id="${it.id}" type="button" style="flex:1">Giữ – đặt nhắc</button><button class="btn sm" data-act="drop" data-id="${it.id}" type="button" style="flex:1">Bỏ</button></div></div>`;
+  }).join('');
+  return `<div class="scr">${head}<div class="counter ${left?'left':''}">${left?`Còn ${left} mục chưa xử lý`:'Đã xử lý hết 8 mục'}</div>${rows}</div>
+   <div class="foot">${fromC?'':'<button class="btn" data-act="toContext" type="button">← Quay lại</button>'}<button class="btn pri" data-act="toResult" type="button">Xem lại nhắc (${remCount()}) →</button></div>`;
+}
+
+/* ======================= OPTION B — Hỏi ngay lúc chụp ======================= */
+function critB(){
+  const b=S.run.b;
+  if(b.done)return bRecap();
+  const it=ITEMS[b.step];const card=b.saved?bCard(it.id,false):'';
+  return `<div class="scr"><div class="row" style="justify-content:space-between"><span class="eyebrow">Thứ Năm · ${it.time} · mục ${b.step+1}/8</span></div>
+   <label class="switch" for="bPause"><span>Tạm tắt gợi ý hôm nay</span><input type="checkbox" id="bPause" data-act="bPause" ${b.pause?'checked':''}></label>
+   <h1>Bạn vừa ${esc(it.act)}</h1>
+   ${viewBtn(it,b.saved?'m':'l')}
+   ${b.saved&&!card?'<div class="collapsed"><span>✓ Đã lưu vào Ghi chú</span></div>':''}
+   ${card}
+  </div><div class="foot">${b.saved
+    ?`<button class="btn pri" data-act="bNext" type="button">${b.step<7?'Tiếp tục ngày của bạn →':'Đến 20:00 →'}</button>`
+    :`<button class="btn" data-act="toContext" type="button">← Quay lại</button><button class="btn pri" data-act="bSave" type="button">Lưu vào Ghi chú</button>`}</div>`;
+}
+function bCard(id,inRecap){
+  const b=S.run.b,ai=AI[id];if(!ai)return'';
+  const st=b.cards[id];
+  if(st==='confirmed'||S.run.reminders[id]&&st!=='pending'){if(!S.run.reminders[id])return'';return remRow(id,{hl:ai.hl})}
+  if(st==='notTask')return `<div class="collapsed"><span class="t">Đã đánh dấu “Không phải việc”. Ghi chú vẫn được lưu.</span><button class="btn sm" data-act="bReopen" data-id="${id}" type="button">Hoàn tác</button></div>`;
+  if(st==='skipped'&&!inRecap)return'';
+  if(st==='paused'&&!inRecap)return'';
+  const warn=ai.conf!=='high';const pick=S.run.pick[id];
+  const dueD=ai.conf==='nodue'?(pick||''):ai.dueD;const remD=ai.conf==='nodue'?(pick||''):ai.remD;
+  const it=byId(id);
+  return `<div class="card ${warn?'warn':''}">
+   <div class="row" style="justify-content:space-between"><span class="eyebrow">Gợi ý nhắc ${inRecap?it.n:''}</span><span class="badge ${warn?'w':''}">${warn?'Cần bạn xem':'Khá chắc'}</span></div>
+   <div class="rem">${viewBtn(it,'s',ai.hl)}<div style="min-width:0;display:flex;flex-direction:column;gap:6px"><h2>${esc(ai.title)}</h2>
+   <dl class="kv"><dt>Hạn</dt><dd>${ai.conf==='nodue'&&!pick?'<span style="color:var(--warn)">Chưa rõ</span>':when(dueD,ai.dueT)}</dd><dt>Nhắc</dt><dd>${remD?when(remD,ai.remT):'—'}</dd></dl></div></div>
+   <div class="why">${esc(ai.why)}</div>
+   ${ai.conf==='nodue'?`<div><div style="font-weight:600;margin-bottom:6px">Hạn đóng tiền điện là khi nào?</div><div class="chips">${['2026-12-04','2026-12-07','2026-12-15'].map(d=>`<button type="button" class="chip ${pick===d?'on':''}" data-act="pick" data-id="${id}" data-d="${d}">${dayLabel(d)}</button>`).join('')}<button type="button" class="chip" data-act="bCustom" data-id="${id}">Tự nhập</button></div></div>`:''}
+   <div class="row"><button class="btn sm pri" data-act="bConfirm" data-id="${id}" type="button" ${ai.conf==='nodue'&&!pick?'disabled':''}>Xác nhận</button><button class="btn sm" data-act="bEdit" data-id="${id}" type="button">Sửa</button><button class="btn sm" data-act="bNot" data-id="${id}" type="button">Không phải việc</button></div>
+   <div class="limit">AI đọc chữ trong ảnh & ghi chú để gợi ý. AI không biết lịch riêng của bạn và có thể nhầm ý tưởng là việc. Nhắc chỉ được tạo khi bạn bấm Xác nhận.</div>
+  </div>`;
+}
+function bRecap(){
+  const b=S.run.b;const skipped=Object.keys(b.cards).filter(id=>(b.cards[id]==='skipped'||b.cards[id]==='paused')&&!S.run.reminders[id]);
+  return `<div class="scr"><div class="eyebrow">20:00 · Hết ngày</div><h1>Bạn đã lưu xong 8 mục hôm nay</h1>
+   <p class="sub">Đã tạo ${remCount()} nhắc trong ngày.</p>
+   ${skipped.length?`<div class="group-h"><h2>Gợi ý bạn chưa trả lời (${skipped.length})</h2></div>${skipped.map(id=>bCard(+id,true)).join('')}`:'<div class="collapsed"><span>Không còn gợi ý nào chờ bạn.</span></div>'}
+  </div><div class="foot"><button class="btn pri" data-act="toResult" type="button">Xem nhắc của bạn (${remCount()}) →</button></div>`;
+}
+
+/* ======================= OPTION C — AI tự dọn mỗi tối ======================= */
+function critC(){
+  const c=S.run.c;
+  if(c.phase==='optin')return `<div class="scr"><div class="eyebrow">Bật một lần</div><h1>Để AI tự dọn ghi chú mỗi tối?</h1>
+    <div class="card"><p style="margin:0">Mỗi 20:00 AI sẽ tự đặt nhắc cho việc nó tìm thấy trong ghi chú, ảnh chụp màn hình và tin nhắn tự gửi.</p>
+    <p style="margin:0">AI có thể đặt nhầm hoặc bỏ sót. Bạn sẽ nhận bản tóm tắt để kiểm tra.</p>
+    <p style="margin:0">AI không xoá hay sửa ghi chú gốc và không gửi gì cho ai.</p></div></div>
+    <div class="foot"><button class="btn" data-act="cManual" type="button">Để sau, tự xem</button><button class="btn pri" data-act="cOn" type="button">Bật</button></div>`;
+  if(c.phase==='running')return `<div class="lock"><div class="clock">20:00</div><div style="width:100%;display:flex;flex-direction:column;gap:10px"><b>AI đang dọn ghi chú hôm nay…</b><div class="bar"><i></i></div><span class="sub">Đang đọc 8 mục</span></div><button class="btn" data-act="cStop" type="button">Dừng</button></div>`;
+  if(c.phase==='stopped')return `<div class="scr"><h1>Đã dừng</h1><p class="sub">AI chưa đặt nhắc nào. Ghi chú của bạn vẫn nguyên.</p></div>
+    <div class="foot"><button class="btn" data-act="cManual" type="button">Tự xem từng mục</button><button class="btn pri" data-act="cOn" type="button">Cho AI dọn tiếp</button></div>`;
+  if(c.phase==='notif'){const n=Object.values(S.run.reminders).filter(r=>r.by==='ai').length;return lockNotif('AI đã dọn ghi chú hôm nay',`AI đã đặt ${n} nhắc · 1 mục cần bạn xác nhận · Xem lại`,'cOpen')}
+  if(c.phase==='inbox')return inboxView(true);
+  return cSummary();
+}
+function cSummary(){
+  const R=S.run.reminders,D=S.run.dismissed,c=S.run.c;
+  const set=Object.keys(R).map(Number).sort((a,b)=>a-b);
+  const needs=[4].filter(id=>!R[id]&&!D.includes(id));
+  const ign=[2,3,7].filter(id=>!R[id]);
+  const setRows=set.map(id=>{const r=R[id];const ai=AI[id];
+    const extra=(r.by==='ai'&&!r.edited&&ai)?`<div class="why">AI hiểu: ${ai.dueD?'hạn '+when(ai.dueD,ai.dueT):(ai.cWhy||'không thấy hạn')}${ai.dueD?' → nhắc '+when(ai.remD,ai.remT):''}</div>`:(r.edited?'<div class="why">Bạn đã sửa. AI sẽ không ghi đè.</div>':'');
+    return remRow(id,{hl:ai&&ai.hl,extra,delLabel:'Xoá nhắc này'})}).join('');
+  const pick=S.run.pick[4];
+  const needRows=needs.map(id=>{const it=byId(id);return `<div class="card warn"><div class="rem">${viewBtn(it,'s')}<div style="min-width:0;display:flex;flex-direction:column;gap:6px">
+    <h2>${esc(AI[id].title)}</h2><div class="why">Không tìm thấy hạn, chưa đặt nhắc.</div></div></div>
+    <div style="font-weight:600">Chọn hạn để đặt nhắc (09:00 ngày đó):</div>
+    <div class="chips">${['2026-12-04','2026-12-07','2026-12-15'].map(d=>`<button type="button" class="chip ${pick===d?'on':''}" data-act="pick" data-id="${id}" data-d="${d}">${dayLabel(d)}</button>`).join('')}<button type="button" class="chip" data-act="cCustom" data-id="${id}">Tự nhập</button></div>
+    <div class="row"><button class="btn sm pri" data-act="cSetNeed" data-id="${id}" type="button" ${pick?'':'disabled'}>Đặt nhắc</button><button class="btn sm" data-act="drop" data-id="${id}" type="button">Không cần nhắc</button></div></div>`}).join('');
+  const ignRows=ign.map(id=>{const it=byId(id);return `<div class="card"><div class="rem">${viewBtn(it,'s')}<div style="min-width:0;display:flex;flex-direction:column;gap:6px"><b>${it.n} ${esc(it.label)} · ${it.time}</b><div class="why">AI cho rằng đây không phải việc.</div><button class="btn sm" data-act="keep" data-id="${id}" type="button">Đây là việc → tạo nhắc</button></div></div></div>`}).join('');
+  const aiCount=Object.values(R).filter(r=>r.by==='ai').length;
+  return `<div class="scr"><div class="eyebrow">Bản tóm tắt 20:00</div><h1>Tối nay AI đã đặt ${aiCount} nhắc</h1>
+   <p class="sub">Chạm vào ảnh để mở ghi chú gốc. Nhắc sớm nhất còn hơn 12 giờ nữa mới kêu.</p>
+   <div class="group-h"><h2>Đã đặt nhắc (${set.length})</h2></div>${setRows||'<div class="collapsed">Chưa có nhắc nào.</div>'}
+   ${needs.length?`<div class="group-h"><h2>Cần bạn xác nhận (${needs.length})</h2></div>${needRows}`:''}
+   <details class="ign" ${c.ignOpen?'open':''} id="ignDet"><summary>AI đã bỏ qua (${ign.length}) ▾</summary><div style="display:flex;flex-direction:column;gap:10px">${ignRows}</div></details>
+   <div class="row"><button class="btn sm" data-act="cUndoAll" type="button" ${aiCount?'':'disabled'}>Hoàn tác tất cả nhắc AI đặt tối nay</button><button class="btn sm" data-act="cManual" type="button">Tự xem từng mục</button></div>
+   <label class="switch" for="cPause"><span>Tạm dừng AI tự đặt nhắc${c.paused?' · từ mai AI sẽ hỏi trước':''}</span><input type="checkbox" id="cPause" data-act="cPause" ${c.paused?'checked':''}></label>
+  </div><div class="foot"><button class="btn pri" data-act="toResult" type="button">Xong, xem danh sách nhắc →</button></div>`;
+}
+function cRunAI(){for(const id of [1,5,6,8]){const a=AI[id];S.run.reminders[id]={title:a.title,dueD:a.dueD,dueT:a.dueT,remD:a.remD,remT:a.remT,by:'ai',edited:false}}}
+
+/* ======================= MÀN 3 — KẾT QUẢ CHUNG ======================= */
+function scrResult(){
+  const R=S.run.reminders;const ids=Object.keys(R).map(Number).sort((a,b)=>(R[a].remD+R[a].remT).localeCompare(R[b].remD+R[b].remT));
+  return `<div class="scr"><div class="eyebrow">${NAMES[cur()]}</div><h1>Nhắc của bạn</h1><p class="sub">Kiểm tra lần cuối trước khi đóng app.</p>
+   ${ids.length?ids.map(id=>remRow(id,{})).join(''):'<div class="collapsed">Bạn chưa có nhắc nào.</div>'}
+   <button class="btn" data-act="manual" type="button">+ Tạo nhắc từ ghi chú khác</button>
+  </div><div class="foot"><button class="btn" data-act="backCrit" type="button">← Quay lại</button><button class="btn pri" data-act="finish" type="button">Xong, đóng app</button></div>`;
+}
+function scrBetween(){
+  const last=S.order[S.idx-1];const more=S.idx<3;
+  return `<div class="scr" style="justify-content:center"><div class="eyebrow">Đã xong ${NAMES[last]}</div>
+   <h1>${more?'Cảm ơn bạn. Mời thử phiên bản tiếp theo.':'Bạn đã thử xong cả 3 phiên bản. Cảm ơn bạn!'}</h1>
+   <p class="sub">${more?'Ghi chú và nhiệm vụ giống hệt lần trước. Chỉ cách app giúp bạn là khác.':'Người điều phối sẽ hỏi bạn vài câu ngắn.'}</p></div>
+   <div class="foot">${more?`<button class="btn pri" data-act="next" type="button">Bắt đầu ${NAMES[cur()]}</button>`:'<button class="btn pri" data-act="hardReset" type="button">Về màn hình đầu</button>'}</div>`;
+}
+
+/* ======================= OVERLAYS ======================= */
+function overlay(){
+  const o=S.ov;if(!o)return'';
+  if(o.type==='view'){const it=byId(o.id);return `<div class="ov center" data-act="closeOv"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><b>${it.n} ${esc(it.label)}</b><span class="sub">lưu lúc ${it.time}</span></div>${thumb(it,'l',o.hl)}<button class="btn" data-act="closeOv" type="button">Đóng</button></div></div>`}
+  if(o.type==='pickItem'){const free=ITEMS.filter(it=>!S.run.reminders[it.id]);return `<div class="ov" data-act="closeOv"><div class="sheet" data-stop="1"><h2>Chọn ghi chú để tạo nhắc</h2>${free.map(it=>`<button type="button" class="collapsed" data-act="keep" data-id="${it.id}" style="font:inherit;color:inherit;border:0;cursor:pointer;text-align:left"><span class="t">${it.n} ${esc(it.text||it.stt||it.label)}</span><span class="sub">${it.time}</span></button>`).join('')||'<p class="sub">Mọi ghi chú đều đã có nhắc.</p>'}<button class="btn" data-act="closeOv" type="button">Huỷ</button></div></div>`}
+  if(o.type==='form'){const v=o.v;const it=byId(o.id);
+    const dsel=(id,val,none)=>`<select id="${id}">${none?`<option value="">${none}</option>`:'<option value="">Chọn ngày</option>'}${DAYS.map(d=>`<option value="${d}" ${val===d?'selected':''}>${dayLabel(d)}</option>`).join('')}</select>`;
+    const tsel=(id,val,none)=>`<select id="${id}">${none?`<option value="">${none}</option>`:'<option value="">Chọn giờ</option>'}${TIMES.map(t=>`<option ${val===t?'selected':''}>${t}</option>`).join('')}</select>`;
+    return `<div class="ov"><form class="sheet" id="remForm" novalidate>
+     <div class="row" style="justify-content:space-between"><h2>${o.mode==='edit'?'Sửa nhắc':'Đặt nhắc'}</h2><span class="sub">${it.n} · ${it.time}</span></div>
+     ${thumb(it,'m',AI[o.id]&&AI[o.id].hl)}
+     <label class="f">Tên việc<input id="fTitle" value="${esc(v.title)}" placeholder="VD: Nộp báo cáo nhóm" autocomplete="off"></label>
+     <div class="two"><label class="f">Hạn${dsel('fDueD',v.dueD,'Không có hạn')}</label><label class="f">Giờ hạn${tsel('fDueT',v.dueT,'Cả ngày')}</label></div>
+     <div class="two"><label class="f">Nhắc vào ngày${dsel('fRemD',v.remD)}</label><label class="f">Lúc${tsel('fRemT',v.remT)}</label></div>
+     <div class="err" id="fErr">${o.err||''}</div>
+     <div class="row"><button class="btn" data-act="closeOv" type="button" style="flex:1">Huỷ</button><button class="btn pri" type="submit" style="flex:1">${o.mode==='edit'?'Lưu thay đổi':'Lưu nhắc'}</button></div>
+    </form></div>`}
+  return'';
+}
+function snack(){const s=S.snack;if(!s)return'';return `<div class="snack" role="status"><span>${esc(s.text)}</span>${s.prev?'<button type="button" data-act="undo">Hoàn tác</button>':''}</div>`}
+let snackTimer=null;
+function showSnack(text,undoable=true){S.snack={text,prev:undoable?S._prev:null};clearTimeout(snackTimer);snackTimer=setTimeout(()=>{S.snack=null;render()},5000)}
+function snapshot(){S._prev=JSON.stringify({reminders:S.run.reminders,dismissed:S.run.dismissed,b:S.run.b,c:S.run.c,pick:S.run.pick})}
+
+/* ======================= HÀNH ĐỘNG ======================= */
+function openForm(id,mode){
+  const r=S.run.reminders[id];const ai=AI[id];const it=byId(id);
+  let v;
+  if(r)v={...r};
+  else if(mode==='bEdit'||mode==='aiPrefill'){const p=S.run.pick[id];v={title:ai.title,dueD:ai.conf==='nodue'?(p||''):ai.dueD,dueT:ai.dueT,remD:ai.conf==='nodue'?(p||''):ai.remD,remT:ai.remT}}
+  else v={title:it.text||'',dueD:'',dueT:'',remD:'',remT:''};
+  S.ov={type:'form',id,mode:r?'edit':'new',v,src:mode};
+}
+function saveForm(){
+  const o=S.ov;const g=id=>document.getElementById(id).value;
+  const v={title:g('fTitle').trim(),dueD:g('fDueD'),dueT:g('fDueT'),remD:g('fRemD'),remT:g('fRemT')};
+  o.v=v;
+  if(!v.title){o.err='Nhập tên việc để biết nhắc gì.';return render()}
+  if(!v.remD||!v.remT){o.err='Chọn ngày và giờ nhắc.';return render()}
+  snapshot();
+  const prev=S.run.reminders[o.id];
+  S.run.reminders[o.id]={...v,by:prev?prev.by:'user',edited:!!prev||o.src==='bEdit'};
+  if(prev&&prev.by==='ai')S.run.reminders[o.id].by='ai';
+  S.run.dismissed=S.run.dismissed.filter(x=>x!==o.id);
+  if(S.run.opt==='B')S.run.b.cards[o.id]='confirmed';
+  log(`${prev?'Sửa':'Tạo'} nhắc ${byId(o.id).n} “${v.title}” → nhắc ${when(v.remD,v.remT)}${v.dueD?' (hạn '+when(v.dueD,v.dueT)+')':''}`);
+  S.ov=null;showSnack(prev?'Đã lưu thay đổi':'Đã tạo nhắc');render();
+}
+function act(a,el){
+  const id=el&&el.dataset.id?+el.dataset.id:null;const R=S.run&&S.run.reminders;
+  switch(a){
+  case'begin':S.run=freshRun(cur());S.screen='context';log('Bắt đầu, màn bối cảnh');break;
+  case'toContext':S.screen='context';log('Quay lại màn bối cảnh');break;
+  case'toCrit':S.screen='crit';log('Sang tương tác then chốt');break;
+  case'toResult':S.screen='result';log(`Sang màn kết quả (${remCount()} nhắc)`);break;
+  case'backCrit':S.screen='crit';log('Quay lại từ màn kết quả');break;
+  case'view':S.ov={type:'view',id,hl:S.screen==='crit'&&AI[id]&&S.run.opt!=='A'?AI[id].hl:null};if(S.run)S.run.views++;log(`Xem nguồn ${byId(id).n}`);break;
+  case'closeOv':S.ov=null;break;
+  case'aOpen':S.run.a.phase='inbox';log('Mở thông báo Inbox');break;
+  case'keep':openForm(id,S.run.opt==='C'&&AI[id]?'aiPrefill':'new');if(S.run.opt==='C'&&!AI[id])S.ov.v.title='';log(`Giữ / tạo nhắc cho ${byId(id).n}`);break;
+  case'drop':snapshot();if(!S.run.dismissed.includes(id))S.run.dismissed.push(id);log(`Bỏ ${byId(id).n}`);showSnack(`Đã bỏ mục ${byId(id).n}`);break;
+  case'restore':snapshot();S.run.dismissed=S.run.dismissed.filter(x=>x!==id);log(`Khôi phục ${byId(id).n}`);break;
+  case'edit':openForm(id,'edit');log(`Mở sửa nhắc ${byId(id).n}`);break;
+  case'delRem':snapshot();delete R[id];if(S.run.opt==='B')S.run.b.cards[id]='notTask';log(`Xoá nhắc ${byId(id).n}`);showSnack('Đã xoá nhắc');break;
+  case'undo':if(S.snack&&S.snack.prev){const p=JSON.parse(S.snack.prev);Object.assign(S.run,p);S.run.undos++;log('Hoàn tác');}S.snack=null;break;
+  case'manual':S.ov={type:'pickItem'};log('Mở “Tạo nhắc từ ghi chú khác”');break;
+  /* B */
+  case'bSave':{const b=S.run.b;const it=ITEMS[b.step];b.saved=true;if(AI[it.id])b.cards[it.id]=b.pause?'paused':'pending';log(`Lưu ${it.n}${AI[it.id]&&!b.pause?' → hiện thẻ gợi ý':''}`);break}
+  case'bNext':{const b=S.run.b;const it=ITEMS[b.step];if(b.cards[it.id]==='pending'){b.cards[it.id]='skipped';log(`Bỏ qua thẻ ${it.n} (không trả lời)`)}if(b.step<7){b.step++;b.saved=false}else{b.done=true;log('Hết ngày, màn 20:00')}break}
+  case'bConfirm':{const ai=AI[id];const p=S.run.pick[id];snapshot();R[id]={title:ai.title,dueD:ai.conf==='nodue'?p:ai.dueD,dueT:ai.dueT,remD:ai.conf==='nodue'?p:ai.remD,remT:ai.remT,by:'ai',edited:false};S.run.b.cards[id]='confirmed';log(`Xác nhận gợi ý ${byId(id).n}`);showSnack('Đã tạo nhắc');break}
+  case'bEdit':openForm(id,'bEdit');log(`Sửa gợi ý ${byId(id).n}`);break;
+  case'bCustom':openForm(id,'bEdit');log(`Tự nhập hạn ${byId(id).n}`);break;
+  case'bNot':snapshot();S.run.b.cards[id]='notTask';log(`“Không phải việc” ${byId(id).n}`);showSnack('Đã bỏ gợi ý. Ghi chú vẫn được lưu.');break;
+  case'bReopen':S.run.b.cards[id]='pending';log(`Mở lại gợi ý ${byId(id).n}`);break;
+  case'bPause':S.run.b.pause=el.checked;log(`Tạm tắt gợi ý: ${el.checked?'BẬT':'tắt'}`);break;
+  case'pick':S.run.pick[id]=el.dataset.d;log(`Chọn hạn ${byId(id).n}: ${dayLabel(el.dataset.d)}`);break;
+  /* C */
+  case'cOn':S.run.c.phase='running';log('Bật AI tự dọn');setTimeout(()=>{if(S.run&&S.run.c.phase==='running'){cRunAI();S.run.c.phase='notif';log('AI đặt 4 nhắc (①⑤⑥⑧), ④ cần xác nhận');render()}},2700);break;
+  case'cStop':S.run.c.phase='stopped';log('Bấm Dừng khi AI đang chạy');break;
+  case'cOpen':S.run.c.phase='summary';log('Mở bản tóm tắt');break;
+  case'cSummary':S.run.c.phase='summary';log('Về bản tóm tắt');break;
+  case'cManual':S.run.c.phase='inbox';log('Chọn “Tự xem từng mục”');break;
+  case'cCustom':openForm(id,'aiPrefill');log(`Tự nhập hạn ${byId(id).n}`);break;
+  case'cSetNeed':{const p=S.run.pick[id];snapshot();R[id]={title:AI[id].title,dueD:p,dueT:'',remD:p,remT:'09:00',by:'user',edited:false};log(`Đặt nhắc ${byId(id).n} hạn ${dayLabel(p)}`);showSnack('Đã đặt nhắc');break}
+  case'cUndoAll':snapshot();for(const k of Object.keys(R))if(R[k].by==='ai')delete R[k];log('Hoàn tác tất cả nhắc AI');showSnack('Đã hoàn tác mọi nhắc AI đặt tối nay');break;
+  case'cPause':S.run.c.paused=el.checked;log(`Tạm dừng AI tự đặt nhắc: ${el.checked?'BẬT':'tắt'}`);break;
+  /* kết thúc */
+  case'finish':{const res=evaluate();S.results[cur()]=res;log(`Đóng app · ${res.secs}s · đúng ${res.ok}/4 · thiếu ${res.missing.join('')||'-'} · trễ ${res.late.join('')||'-'} · thừa ${res.extra.join('')||'-'}`);S.idx++;S.screen='between';S.run=null;S.snack=null;S.ov=null;break}
+  case'next':S.run=freshRun(cur());S.screen='context';log('Bắt đầu, màn bối cảnh');break;
+  case'hardReset':S=freshState(S.order);break;
+  }
+  render();
+}
+function evaluate(){
+  const r=S.run,R=r.reminders;const N=id=>byId(id).n;let ok=0,late=[],missing=[],extra=[];
+  for(const id of [1,4,5,8]){const x=R[id];if(!x){missing.push(N(id));continue}const t=TRUTH[id];if(t&&(x.remD+' '+x.remT)>(t[0]+' '+t[1]))late.push(N(id));else ok++}
+  for(const id of [2,3,6,7])if(R[id])extra.push(N(id));
+  return{ok,late,missing,extra,secs:Math.round((Date.now()-r.t0)/1000),undos:r.undos,views:r.views};
+}
+
+/* ======================= PANEL ĐIỀU PHỐI ======================= */
+let notesOn=/dieu-?phoi/i.test(location.hash);
+function renderNotes(){
+  const n=$('#notes');n.hidden=!notesOn;if(!notesOn)return;
+  const opt=S.screen==='start'||S.screen==='between'?null:cur();
+  const key=S.screen==='context'?'context':S.screen==='crit'?'crit':S.screen==='result'?'result':null;
+  const scrName={context:'Màn 1 · Bối cảnh chung',crit:'Màn 2 · Tương tác then chốt',result:'Màn 3 · Kết quả & quyết định'};
+  const blk=opt&&key?NOTES[opt][key]:null;
+  const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  const rows=S.order.map(o=>{const r=S.results[o];return `<tr><td><b>${o}</b></td><td>${r?r.secs+'s':'—'}</td><td>${r?r.ok+'/4':'—'}</td><td>${r?(r.missing.join('')||'–'):'—'}</td><td>${r?(r.late.join('')||'–'):'—'}</td><td>${r?(r.extra.join('')||'–'):'—'}</td><td>${r?r.undos:'—'}</td><td>${r?r.views:'—'}</td></tr>`}).join('');
+  n.innerHTML=`<h3>Thông tin kiểm thử · chỉ người điều phối</h3>
+   <div class="sub" style="font-size:12px">Ẩn/hiện: Shift + D. Đáp án: việc thật ①④⑤⑧ · nhiễu ②③⑥⑦. Hạn ① là T6 4/12 21:00.</div>
+   ${blk?`<div><b>OPTION ${opt}</b> · ${scrName[key]}</div>
+   <div><h4>Kỳ vọng tester sẽ</h4>${li(blk.expect)}</div><div><h4>Điểm nóng cần quan sát</h4>${li(blk.watch)}</div><div><h4>CẤM giải thích</h4>${li(blk.dont)}</div>`:'<div>Chưa vào option nào.</div>'}
+   <div><h4>Kết quả từng option</h4><div style="overflow-x:auto"><table><tr><th></th><th>Thời gian</th><th>Đúng</th><th>Thiếu</th><th>Trễ</th><th>Thừa</th><th>Hoàn tác</th><th>Xem nguồn</th></tr>${rows}</table></div></div>
+   <div><div class="row" style="justify-content:space-between"><h4>Nhật ký thao tác</h4><button class="btn sm" type="button" id="copyLog">Sao chép</button></div><div class="log" id="logBox">${esc(S.log.join('\n'))||'(trống)'}</div></div>`;
+  const lb=$('#logBox');lb.scrollTop=lb.scrollHeight;
+}
+
+/* ======================= SỰ KIỆN ======================= */
+document.addEventListener('click',e=>{
+  if(e.target.id==='copyLog'){const t=S.log.join('\n');navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{e.target.textContent='Đã chép'}).catch(()=>{const r=document.createRange();r.selectNodeContents($('#logBox'));getSelection().removeAllRanges();getSelection().addRange(r)});return}
+  if(e.target.id==='resetBtn'){if(S.resetArm){S=freshState(S.order);render()}else{S.resetArm=true;renderProg();setTimeout(()=>{S.resetArm=false;renderProg()},3000)}return}
+  const el=e.target.closest('[data-act]');if(!el||!$('#phone').contains(el))return;
+  if(el.tagName==='INPUT')return;
+  if(el.dataset.act==='closeOv'&&el.classList.contains('ov')&&e.target.closest('[data-stop]'))return;
+  if(el.tagName==='SUMMARY')return;
+  act(el.dataset.act,el);
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='orderSel'){S.order=e.target.value.split('');render();return}
+  if(e.target.dataset&&e.target.dataset.act)act(e.target.dataset.act,e.target);
+});
+document.addEventListener('toggle',e=>{if(e.target.id==='ignDet'&&S.run){const o=e.target.open;if(o!==!!S.run.c.ignOpen){S.run.c.ignOpen=o;log(`${o?'Mở':'Đóng'} nhóm “AI đã bỏ qua”`)}}},true);
+document.addEventListener('submit',e=>{if(e.target.id==='remForm'){e.preventDefault();saveForm()}});
+document.addEventListener('keydown',e=>{if(e.shiftKey&&(e.key==='D'||e.key==='d')&&!/INPUT|SELECT/.test(document.activeElement.tagName)){notesOn=!notesOn;renderNotes()}if(e.key==='Escape'&&S.ov){S.ov=null;render()}});
+window.addEventListener('hashchange',()=>{notesOn=/dieu-?phoi/i.test(location.hash);if(S.screen==='start')S.order=orderFromHash();render()});
+render();
+</script>

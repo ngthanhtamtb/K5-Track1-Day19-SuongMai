@@ -1,0 +1,418 @@
+<title>Ghi chú nhanh · Option A</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: một khung điện thoại ở giữa (tester thao tác) + panel điều phối ẩn bên phải (Shift+D).
+   Option A — User-Led + In-line Assist: người dùng tự đánh dấu, AI chỉ chạy khi được bấm gọi. */
+:root{
+  --bg:#E9EDF2; --phone:#FFFFFF; --surface:#F4F6F9; --fg:#16202B; --muted:#5A6575; --line:#DAE0E7;
+  --accent:#2453C4; --accent-weak:#E5ECFA; --accent-fg:#FFFFFF;
+  --ai:#6B3FB8; --ai-weak:#F1EBFB; --ai-line:#C9B5EC;
+  --warn:#9A6411; --warn-bg:#FFF5DC; --warn-line:#E6B54A;
+  --ok:#2B7A4B; --ok-bg:#E4F3EA; --danger:#B0302C;
+  --shadow:0 20px 50px rgba(22,32,43,.16);
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141A; --phone:#18202A; --surface:#212B37; --fg:#E7ECF2; --muted:#9AA6B5; --line:#2E3A48;
+  --accent:#7FA4F5; --accent-weak:#24324D; --accent-fg:#0F141A;
+  --ai:#C3A6F5; --ai-weak:#2C2342; --ai-line:#5A4785;
+  --warn:#F0C35E; --warn-bg:#3A2F14; --warn-line:#A9842D;
+  --ok:#6CCB93; --ok-bg:#183326; --danger:#F08A85; --shadow:0 20px 50px rgba(0,0,0,.5);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141A; --phone:#18202A; --surface:#212B37; --fg:#E7ECF2; --muted:#9AA6B5; --line:#2E3A48;
+  --accent:#7FA4F5; --accent-weak:#24324D; --accent-fg:#0F141A;
+  --ai:#C3A6F5; --ai-weak:#2C2342; --ai-line:#5A4785;
+  --warn:#F0C35E; --warn-bg:#3A2F14; --warn-line:#A9842D;
+  --ok:#6CCB93; --ok-bg:#183326; --danger:#F08A85; --shadow:0 20px 50px rgba(0,0,0,.5);
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto 14px}
+.brand{font-weight:700;font-size:15px}
+.brand small{font-weight:500;color:var(--muted);margin-left:6px}
+.stage{display:flex;gap:20px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.phone{position:relative;width:390px;max-width:100%;height:780px;max-height:calc(100vh - 90px);min-height:560px;background:var(--phone);border-radius:34px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:12px 24px 6px;font-size:12px;font-weight:600;color:var(--muted);flex:none}
+.scr{flex:1;overflow-y:auto;padding:4px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.foot{flex:none;padding:12px 18px 18px;border-top:1px solid var(--line);display:flex;gap:10px;background:var(--phone)}
+.foot .btn{flex:1}
+h1{font-size:22px;line-height:1.25;margin:4px 0 0;text-wrap:balance}
+h2{font-size:16px;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.btn{font:inherit;font-weight:600;border-radius:12px;padding:11px 14px;border:1px solid var(--line);background:var(--phone);color:var(--fg);cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.sm{padding:7px 10px;font-size:13px;border-radius:10px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--accent);padding-inline:6px}
+.btn.dangerous{color:var(--danger)}
+.btn.ai{background:var(--ai-weak);color:var(--ai);border-color:var(--ai-line)}
+.btn.ai:hover{border-color:var(--ai)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.task{background:var(--accent-weak);border-radius:14px;padding:12px 14px}
+.task b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--phone)}
+.card.marked{border-color:var(--ok);background:var(--ok-bg)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.counter{font-weight:600;font-size:13px;padding:8px 12px;border-radius:10px;background:var(--surface);color:var(--muted)}
+.collapsed{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:var(--surface);font-size:13px}
+.done-line{display:flex;flex-direction:column;gap:6px}
+.done-line .t{font-weight:700;color:var(--ok)}
+.mark-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.box{width:18px;height:18px;border:2px solid currentColor;border-radius:5px;display:inline-block;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--phone);color:var(--fg);cursor:pointer}
+.chip.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:99px;background:var(--ai-weak);color:var(--ai);border:1px solid var(--ai-line);margin-left:6px;vertical-align:1px}
+.warnlbl{font-size:12px;font-weight:700;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:8px;padding:6px 9px}
+/* khối AI in-line */
+.assist{border:1px dashed var(--ai-line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--ai-weak)}
+.assist .exp{font-size:12px;color:var(--muted)}
+.assist .res{font-size:13px;color:var(--fg)}
+.bar{height:6px;border-radius:99px;background:var(--phone);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ai);animation:fill 2.4s linear forwards}
+@keyframes fill{to{width:100%}}
+@media (prefers-reduced-motion: reduce){.bar i{animation-duration:.01s}}
+.err{color:var(--danger);font-size:13px;font-weight:600;min-height:0}
+/* overlays inside phone */
+.ov{position:absolute;inset:0;background:rgba(10,15,22,.45);display:flex;align-items:flex-end;z-index:5}
+.sheet{width:100%;max-height:94%;overflow:auto;background:var(--phone);border-radius:22px 22px 0 0;padding:18px;display:flex;flex-direction:column;gap:12px}
+.ov.center{align-items:center;justify-content:center;padding:16px}
+.ov.center .sheet{border-radius:18px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.f input,.f select{font:inherit;font-size:14px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0;width:100%}
+.f input.aifill,.f select.aifill{border-color:var(--ai-line);background:var(--ai-weak)}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.check{display:flex;gap:8px;align-items:center;font-size:13px}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.snack{position:absolute;left:14px;right:14px;bottom:86px;background:var(--fg);color:var(--phone);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:4;font-size:13px}
+.snack button{font:inherit;font-weight:700;color:#FFD866;background:none;border:0;cursor:pointer;padding:4px}
+/* thumbnails giả lập ảnh chụp / ghi chú (màu cố định vì là "ảnh") */
+.thbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
+.th{border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:12px;line-height:1.35;background:#fff;color:#1d232b;display:flex;flex-direction:column;min-height:150px}
+.th.l{font-size:14px;min-height:300px}
+.th.s{font-size:11px;min-height:110px}
+.th mark{background:#FFE27A;color:inherit;padding:0 1px;border-radius:2px;outline:1.5px solid #E0A800}
+.zh{background:#2F6FE0;color:#fff;padding:.6em .8em;font-weight:700}
+.zb{padding:.6em;display:flex;flex-direction:column;gap:.5em;background:#E8EEF6;flex:1}
+.bub{background:#fff;border-radius:.7em;padding:.45em .65em;max-width:88%}
+.bub .who{font-size:.8em;color:#6a7685;font-weight:700}
+.bub.me{align-self:flex-end;background:#D6E6FF}
+.sl{flex:1;padding:1em;display:flex;flex-direction:column;gap:.45em;background:#fff;border-top:.5em solid #3C4A5C}
+.sl .stt{font-weight:700;font-size:1.2em}
+.sl ul{margin:0;padding-left:1.2em;color:#3c4654}
+.sl .pg{margin-top:auto;font-size:.8em;color:#8a94a1;text-align:right}
+.nt{flex:1;padding:1em;background:#FFF9D9;font-size:1.15em;color:#3a3420}
+.nt .h{font-size:.68em;color:#8f8352;font-weight:700;margin-bottom:.4em}
+.cl{flex:1;padding:1em;background:#F2F6EE;font-size:1.1em;color:#2e3a26;background-image:repeating-linear-gradient(transparent 0 1.55em,#d5e0cb 1.55em calc(1.55em + 1px))}
+.cl .h{font-size:.68em;color:#6a7a5c;font-weight:700;margin-bottom:.4em}
+.smsg{flex:1;padding:.8em;background:#EAF2FF;display:flex;flex-direction:column;justify-content:flex-end}
+.smsg .h{font-size:.75em;color:#6a7685;font-weight:700;margin-bottom:auto}
+.smsg .bub{font-size:1.1em}
+/* panel điều phối */
+.notes{width:420px;max-width:100%;background:var(--phone);border:1px dashed var(--warn-line);border-radius:16px;padding:16px;font-size:13px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.notes h3{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+.notes h4{margin:0 0 4px;font-size:13px}
+.notes ul{margin:0;padding-left:18px}
+.notes .log{font-family:var(--mono);font-size:11.5px;background:var(--surface);border-radius:10px;padding:10px;max-height:240px;overflow:auto;white-space:pre-wrap;min-width:0}
+.notes table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.notes td,.notes th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+@media (max-width:460px){.phone{border-radius:0;height:auto;min-height:calc(100vh - 80px);max-height:none;border:0}.scr{overflow:visible}}
+</style>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">Ghi chú nhanh <small>Option A · bản thử nghiệm</small></div>
+    <div class="row">
+      <button class="btn sm" id="notesBtn" type="button">Ghi chú điều phối</button>
+      <button class="btn sm" id="resetBtn" type="button">↺ Về màn đầu</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="phone" id="phone"></div>
+    <aside class="notes" id="notes" hidden></aside>
+  </div>
+  <p class="hint">Người điều phối: bấm Shift + D hoặc nút “Ghi chú điều phối” để bật/tắt panel quan sát.</p>
+</div>
+
+<script>
+/* ======================= DỮ LIỆU CHUNG (70% — giống B, C) ======================= */
+const ITEMS=[
+ {id:1,n:'①',kind:'zalo', time:'09:12',label:'Ảnh chụp tin nhắn Zalo',short:'Ảnh Zalo nhóm lớp'},
+ {id:2,n:'②',kind:'slide',time:'10:40',label:'Ảnh chụp slide bài giảng',short:'Ảnh slide bài giảng'},
+ {id:3,n:'③',kind:'note', time:'12:30',label:'Ghi chú chữ',short:'Ghi chú tiền điện',text:'Đóng tiền điện tháng này, mã KH: PE012345'},
+ {id:4,n:'④',kind:'self', time:'15:05',label:'Tin nhắn tự gửi',short:'Tin nhắn tự gửi',text:'Fix API login với team, task tuần này'},
+ {id:5,n:'⑤',kind:'class',time:'16:20',label:'Ghi chú trên lớp',short:'Ghi chú trên lớp',text:'Tìm hiểu thêm về mô hình Human-in-the-loop'},
+];
+const ZALO_TEXT='Lớp nhớ nộp bài tập nhóm track 1 trước 21:00 thứ Sáu nhé';
+const byId=id=>ITEMS.find(i=>i.id==id);
+
+/* Kết quả "AI đọc hộ" dựng sẵn (Wizard-of-Oz). AI chỉ điền gợi ý, không tự lưu. */
+const AI={
+ 1:{kind:'task',title:'Nộp bài tập nhóm Track 1',dueD:'2026-12-04',dueT:'21:00',remD:'2026-12-04',remT:'19:00',hl:'trước 21:00 thứ Sáu',
+    note:'Mình đọc được “trước 21:00 thứ Sáu” → hạn T6 4/12 21:00. Gợi ý nhắc trước 2 tiếng.'},
+ 2:{kind:'none',title:'',hl:null,
+    note:'Mình không thấy việc cần làm hay hạn chót trong ảnh này. Có vẻ đây là slide lý thuyết. Bạn có thể bỏ đánh dấu.'},
+ 3:{kind:'task',title:'Đóng tiền điện tháng 12 (mã KH PE012345)',dueD:'',dueT:'',remD:'',remT:'',hl:'Đóng tiền điện tháng này',
+    note:'Mình đọc được tên việc và mã khách hàng, nhưng ghi chú không có ngày đóng.',nodue:true,chips:['2026-12-05','2026-12-10','2026-12-15']},
+ 4:{kind:'task',title:'Fix API login với team',dueD:'',dueT:'',remD:'',remT:'',hl:'task tuần này',
+    note:'“Task tuần này” không có ngày cụ thể. Nếu tính hết tuần thì là CN 6/12, nhưng bạn tự chọn nhé.',nodue:true,chips:['2026-12-05','2026-12-06','2026-12-07']},
+ 5:{kind:'task',title:'Tìm hiểu mô hình Human-in-the-loop',dueD:'',dueT:'',remD:'',remT:'',hl:'Tìm hiểu thêm',
+    note:'Đây có vẻ là việc đọc thêm, không gấp. Không có hạn. Bạn có thể lưu mà không cần nhắc.',nodue:true,chips:['2026-12-06','2026-12-13']},
+};
+const TASK_TEXT='Đây là 5 mẩu bạn đã lưu vội hôm nay. Hãy tách đúng những việc thật sự cần làm, đặt hạn và nhắc cho phù hợp, và bỏ qua mẩu nào không phải việc. Xong thì bấm “Xem danh sách việc”.';
+const EXPECT='Chỉ trích xuất chữ & gợi ý ngày giờ từ mục bạn chọn — không tự đặt lịch nếu bạn chưa bấm Lưu.';
+
+const DOW=['CN','T2','T3','T4','T5','T6','T7'];
+const pad=n=>String(n).padStart(2,'0');
+const DAYS=[];for(let d=3;d<=20;d++)DAYS.push('2026-12-'+pad(d));
+const TIMES=[];for(let h=6;h<=23;h++){TIMES.push(pad(h)+':00');TIMES.push(pad(h)+':30')}
+function dayLabel(k){if(!k)return'';const[y,m,d]=k.split('-').map(Number);return DOW[new Date(y,m-1,d).getDay()]+' '+d+'/'+m}
+const when=(d,t,none)=>d?dayLabel(d)+(t?' '+t:''):(none||'Không có hạn');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ======================= TRẠNG THÁI ======================= */
+let S;
+function fresh(){return{screen:'start',t0:null,tasks:{},ov:null,snack:null,log:[],resetArm:false,
+  m:{marks:0,aiCalls:0,aiStops:0,aiRejects:0,aiEdits:0,manualSaves:0,views:0,unmarks:0,undos:0}}}
+S=fresh();
+function log(msg){const t=S.t0?((Date.now()-S.t0)/1000).toFixed(0)+'s':'-';S.log.push(`[${t.padStart(4)}] ${msg}`);renderNotes()}
+const $=s=>document.querySelector(s);
+
+/* ======================= THUMBNAILS ======================= */
+function markHl(text,hl){const e=esc(text);if(!hl)return e;const h=esc(hl);return e.replace(h,'<mark>'+h+'</mark>')}
+function thumb(it,size,hl){
+  let inner='';
+  if(it.kind==='zalo')inner=`<div class="zh">Lớp K5 – Track 1 (42)</div><div class="zb">
+     <div class="bub"><div class="who">Lớp trưởng</div>${markHl(ZALO_TEXT,hl)}</div>
+     <div class="bub"><div class="who">Hà</div>ok ạ 👌</div>
+     <div class="bub me">nhóm mình chia phần tối nay nha</div></div>`;
+  else if(it.kind==='slide')inner=`<div class="sl"><div class="stt">Bài 4 – Human-AI Interaction</div><ul><li>Phổ tự trị Người – AI</li><li>Expectation · Evidence · Control</li><li>Ví dụ: hệ gợi ý lịch</li></ul><div class="pg">Slide 23 / 40</div></div>`;
+  else if(it.kind==='note')inner=`<div class="nt"><div class="h">Ghi chú · ${it.time}</div>${markHl(it.text,hl)}</div>`;
+  else if(it.kind==='self')inner=`<div class="smsg"><div class="h">Tin nhắn cho chính mình · ${it.time}</div><div class="bub me">${markHl(it.text,hl)}</div></div>`;
+  else if(it.kind==='class')inner=`<div class="cl"><div class="h">Ghi chú trên lớp · ${it.time}</div>${markHl(it.text,hl)}</div>`;
+  return `<div class="th ${size||''}" aria-label="${esc(it.label)}">${inner}</div>`;
+}
+const viewBtn=(it,size,hl)=>`<button type="button" class="thbtn" data-act="view" data-id="${it.id}" aria-label="Phóng to ${esc(it.label)} lúc ${it.time}">${thumb(it,size,hl)}</button>`;
+
+/* ======================= RENDER ======================= */
+function rerender(){if(S.ov&&S.ov.type==='form')syncForm();render()}
+function render(){
+  const ph=$('#phone');let body='';
+  if(S.screen==='start')body=scrStart();
+  else if(S.screen==='feed')body=scrFeed();
+  else if(S.screen==='list')body=scrList();
+  else if(S.screen==='end')body=scrEnd();
+  ph.innerHTML=`<div class="status"><span>${S.screen==='start'?'—':'20:30'}</span><span>Ghi chú</span><span>●●● 64%</span></div>`+body+overlay()+snack();
+  $('#resetBtn').textContent=S.resetArm?'Bấm lần nữa để xoá tiến trình':'↺ Về màn đầu';
+  renderNotes();
+}
+function scrStart(){
+  return `<div class="scr"><div class="eyebrow">Buổi thử nghiệm · Option A</div><h1>Gom việc từ ghi chú hôm nay</h1>
+   <p class="sub">Tối thứ Năm 3/12. Bạn bận cả ngày, đã chụp màn hình và ghi vội vài thứ nhưng chưa đặt nhắc hay đưa gì vào lịch. Cứ làm như trên điện thoại của bạn, không có đáp án đúng sai.</p>
+   <div class="task"><b>Nhiệm vụ</b>${TASK_TEXT}</div></div>
+   <div class="foot"><button class="btn pri" data-act="begin" type="button">Mở app Ghi chú</button></div>`;
+}
+function scrFeed(){
+  const n=Object.keys(S.tasks).length;
+  const cards=ITEMS.map(it=>{
+    const t=S.tasks[it.id];
+    const status=t
+      ?`<div class="done-line"><span class="t">✓ Việc cần làm: ${esc(t.title)}</span>
+         <dl class="kv"><dt>Hạn</dt><dd>${when(t.dueD,t.dueT)}</dd><dt>Nhắc</dt><dd>${t.noRem?'Không nhắc':when(t.remD,t.remT)}</dd></dl>
+         <div class="row"><button class="btn sm" data-act="edit" data-id="${it.id}" type="button">Sửa</button><button class="btn sm dangerous" data-act="unmark" data-id="${it.id}" type="button">Bỏ đánh dấu</button></div></div>`
+      :`<button class="btn sm mark-btn" data-act="mark" data-id="${it.id}" type="button"><span class="box" aria-hidden="true"></span>Đánh dấu là việc cần làm</button>`;
+    return `<div class="card ${t?'marked':''}"><div class="row" style="justify-content:space-between"><span class="eyebrow">${it.n} ${esc(it.label)}</span><span class="sub" style="font-size:12px">${it.time}</span></div>
+      ${viewBtn(it,t?'s':'')}${status}</div>`;
+  }).join('');
+  return `<div class="scr"><div class="eyebrow">Hôm nay · Thứ Năm 3/12</div><h1>5 mục bạn đã lưu</h1>
+    <p class="sub">App không tự phân loại. Bạn chọn mục nào là việc cần làm.</p>
+    <div class="counter">${n?`Đã đánh dấu ${n} việc`:'Chưa đánh dấu việc nào'}</div>${cards}</div>
+    <div class="foot"><button class="btn pri" data-act="toList" type="button">Xem danh sách việc (${n}) →</button></div>`;
+}
+function scrList(){
+  const ids=Object.keys(S.tasks).map(Number).sort((a,b)=>{const A=S.tasks[a],B=S.tasks[b];return((A.noRem?'9':A.remD+A.remT)).localeCompare(B.noRem?'9':B.remD+B.remT)});
+  const rows=ids.map(id=>{const t=S.tasks[id],it=byId(id);
+    return `<div class="card"><div class="row" style="justify-content:space-between"><h2>${esc(t.title)}</h2><span class="sub" style="font-size:12px">${it.n} ${esc(it.short)}</span></div>
+     <dl class="kv"><dt>Hạn</dt><dd>${when(t.dueD,t.dueT)}</dd><dt>Nhắc</dt><dd>${t.noRem?'Không nhắc':when(t.remD,t.remT)}</dd></dl>
+     <div class="row"><button class="btn sm" data-act="edit" data-id="${id}" type="button">Sửa</button><button class="btn sm dangerous" data-act="unmark" data-id="${id}" type="button">Xoá việc</button></div></div>`}).join('');
+  return `<div class="scr"><div class="eyebrow">Danh sách việc</div><h1>Việc cần làm của bạn</h1>
+    <p class="sub">Kiểm tra lần cuối. Nhắc sẽ kêu đúng giờ đã đặt.</p>
+    ${rows||'<div class="collapsed">Bạn chưa đánh dấu việc nào.</div>'}</div>
+    <div class="foot"><button class="btn" data-act="toFeed" type="button">← Ghi chú</button><button class="btn pri" data-act="finish" type="button">Xong, đóng app</button></div>`;
+}
+function scrEnd(){
+  return `<div class="scr" style="justify-content:center"><div class="eyebrow">Đã xong Option A</div><h1>Cảm ơn bạn!</h1>
+   <p class="sub">Người điều phối sẽ hỏi bạn vài câu ngắn.</p></div>
+   <div class="foot"><button class="btn pri" data-act="hardReset" type="button">Về màn hình đầu</button></div>`;
+}
+
+/* ======================= FORM ĐÁNH DẤU + AI ĐỌC HỘ ======================= */
+function openForm(id,isEdit){
+  const t=S.tasks[id];
+  S.ov={type:'form',id,isEdit:!!t,v:t?{...t}:{title:'',dueD:'',dueT:'',remD:'',remT:'',noRem:false},
+        ai:'idle',aiFields:{},err:'',hl:null,usedAI:t?!!t.usedAI:false};
+}
+function syncForm(){
+  const o=S.ov;const g=id=>{const el=document.getElementById(id);return el?el:null};
+  if(!g('fTitle'))return;
+  o.v.title=g('fTitle').value;o.v.dueD=g('fDueD').value;o.v.dueT=g('fDueT').value;
+  o.v.remD=g('fRemD').value;o.v.remT=g('fRemT').value;o.v.noRem=g('fNoRem').checked;
+}
+let aiTimer=null;
+function aiStart(){
+  const o=S.ov;o.ai='reading';S.m.aiCalls++;log(`${byId(o.id).n} bấm “AI đọc hộ”`);
+  clearTimeout(aiTimer);aiTimer=setTimeout(aiDone,2400);render();
+}
+function aiDone(){
+  const inForm=S.ov&&S.ov.type==='form';const o=inForm?S.ov:S.prevForm;if(!o||o.ai!=='reading')return;
+  if(inForm)syncForm();const a=AI[o.id];o.usedAI=true;o.hl=a.hl;
+  if(a.kind==='none'){o.ai='none';log(`${byId(o.id).n} AI trả về: không thấy việc`);return render()}
+  o.ai='done';o.aiFields={};
+  // chỉ điền vào ô còn trống: không ghi đè thứ người dùng đã gõ
+  for(const k of['title','dueD','dueT','remD','remT']){if(a[k]&&!o.v[k]){o.v[k]=a[k];o.aiFields[k]=true}}
+  log(`${byId(o.id).n} AI điền gợi ý: ${Object.keys(o.aiFields).join(', ')||'(không ô nào)'}${a.nodue?' · không có hạn':''}`);
+  render();
+}
+function aiStop(){syncForm();clearTimeout(aiTimer);S.ov.ai='stopped';S.m.aiStops++;log(`${byId(S.ov.id).n} bấm Dừng khi AI đang đọc`);render()}
+function aiReject(){
+  syncForm();const o=S.ov;for(const k in o.aiFields)o.v[k]='';o.aiFields={};o.ai='rejected';o.hl=null;S.m.aiRejects++;
+  log(`${byId(o.id).n} bấm “Xoá gợi ý”`);render();
+}
+function formHTML(){
+  const o=S.ov,v=o.v,it=byId(o.id),a=AI[o.id];
+  const tag=k=>o.aiFields[k]?'<span class="tag">AI gợi ý</span>':'';
+  const cls=k=>o.aiFields[k]?'aifill':'';
+  const dsel=(id,k,none)=>`<select id="${id}" class="${cls(k)}"><option value="">${none}</option>${DAYS.map(d=>`<option value="${d}" ${v[k]===d?'selected':''}>${dayLabel(d)}</option>`).join('')}</select>`;
+  const tsel=(id,k,none)=>`<select id="${id}" class="${cls(k)}"><option value="">${none}</option>${TIMES.map(t=>`<option ${v[k]===t?'selected':''}>${t}</option>`).join('')}</select>`;
+  let assist='';
+  if(o.ai==='idle'||o.ai==='rejected'||o.ai==='stopped')
+    assist=`<button class="btn sm ai" data-act="aiStart" type="button">✦ AI đọc hộ</button>
+      <div class="exp">${EXPECT}</div>
+      ${o.ai==='stopped'?'<div class="res">Đã dừng. AI chưa điền gì, bạn tự điền nhé.</div>':''}
+      ${o.ai==='rejected'?'<div class="res">Đã xoá gợi ý. Ghi chú gốc vẫn nguyên.</div>':''}`;
+  else if(o.ai==='reading')
+    assist=`<b style="color:var(--ai)">AI đang đọc ${esc(it.label.toLowerCase())}…</b><div class="bar"><i></i></div>
+      <div class="row" style="justify-content:space-between"><span class="exp">Chỉ đọc mục này, không đọc mục khác.</span><button class="btn sm" data-act="aiStop" type="button">Dừng</button></div>`;
+  else if(o.ai==='done'||o.ai==='none')
+    assist=`<div class="row" style="justify-content:space-between"><b style="color:var(--ai)">✦ AI đã đọc xong</b><button class="btn sm ghost" data-act="aiReject" type="button">Xoá gợi ý</button></div>
+      <div class="res">${esc(a.note)}</div>
+      <div class="exp">Chữ AI đọc được được tô vàng trên ảnh. Ô có nhãn “AI gợi ý” là AI điền, bạn sửa thoải mái. Chưa có lịch nào được đặt.</div>`;
+  const showNoDue=(o.ai==='done'&&a.nodue&&!v.dueD);
+  const chips=showNoDue?`<div class="warnlbl">Chưa rõ hạn — bạn tự chọn</div>
+     <div class="chips">${a.chips.map(d=>`<button type="button" class="chip" data-act="pickDue" data-d="${d}">${dayLabel(d)}</button>`).join('')}</div>`:'';
+  return `<div class="ov"><form class="sheet" id="taskForm" novalidate>
+    <div class="row" style="justify-content:space-between"><h2>${o.isEdit?'Sửa việc':'Việc cần làm'}</h2><span class="sub">${it.n} ${esc(it.label)} · ${it.time}</span></div>
+    ${viewBtn(it,'',o.hl)}
+    <div class="assist">${assist}</div>
+    <label class="f">Tên việc ${tag('title')}<input id="fTitle" class="${cls('title')}" value="${esc(v.title)}" placeholder="VD: Nộp bài tập nhóm" autocomplete="off"></label>
+    <div class="two"><label class="f">Hạn ${tag('dueD')}${dsel('fDueD','dueD','Không có hạn')}</label><label class="f">Giờ hạn ${tag('dueT')}${tsel('fDueT','dueT','Cả ngày')}</label></div>
+    ${chips}
+    <div class="two"><label class="f">Nhắc vào ngày ${tag('remD')}${dsel('fRemD','remD','Chọn ngày')}</label><label class="f">Lúc ${tag('remT')}${tsel('fRemT','remT','Chọn giờ')}</label></div>
+    <label class="check" for="fNoRem"><input type="checkbox" id="fNoRem" ${v.noRem?'checked':''}>Chỉ thêm vào danh sách, không cần nhắc</label>
+    <div class="err" role="alert">${esc(o.err||'')}</div>
+    <div class="row"><button class="btn" data-act="closeOv" type="button" style="flex:1">Huỷ</button><button class="btn pri" type="submit" style="flex:1">${o.isEdit?'Lưu thay đổi':'Lưu nhắc'}</button></div>
+  </form></div>`;
+}
+function saveForm(){
+  syncForm();const o=S.ov,v=o.v,it=byId(o.id);
+  if(!v.title.trim()){o.err='Nhập tên việc để biết nhắc gì.';return render()}
+  if(!v.noRem&&(!v.remD||!v.remT)){o.err='Chọn ngày và giờ nhắc, hoặc tích “không cần nhắc”.';return render()}
+  if(!v.noRem&&v.dueD){const due=v.dueD+' '+(v.dueT||'23:59'),rem=v.remD+' '+v.remT;if(rem>due){o.err='Giờ nhắc đang sau hạn chót. Chọn giờ nhắc sớm hơn.';return render()}}
+  const a=AI[o.id];let edited=[];
+  if(o.usedAI&&a.kind==='task')for(const k of['title','dueD','dueT','remD','remT'])if(a[k]&&v[k]!==a[k])edited.push(k);
+  if(edited.length)S.m.aiEdits++;
+  if(!o.usedAI)S.m.manualSaves++;
+  const prev=S.tasks[o.id]?{...S.tasks[o.id]}:null;
+  S.tasks[o.id]={...v,title:v.title.trim(),remD:v.noRem?'':v.remD,remT:v.noRem?'':v.remT,usedAI:o.usedAI};
+  log(`${it.n} ${o.isEdit?'sửa':'lưu'}: “${v.title.trim()}” · hạn ${when(v.dueD,v.dueT)} · nhắc ${v.noRem?'không':when(v.remD,v.remT)}${o.usedAI?' · có dùng AI':' · tự gõ'}${edited.length?' · sửa ô AI: '+edited.join(','):''}`);
+  S.ov=null;showSnack(o.isEdit?'Đã lưu thay đổi':`Đã đặt nhắc ${v.noRem?'(không giờ)':when(v.remD,v.remT)}`,{id:o.id,prev});render();
+}
+
+/* ======================= OVERLAYS / SNACK ======================= */
+function overlay(){
+  const o=S.ov;if(!o)return'';
+  if(o.type==='view'){const it=byId(o.id);return `<div class="ov center" data-act="closeView"><div class="sheet" data-stop="1"><div class="row" style="justify-content:space-between"><b>${it.n} ${esc(it.label)}</b><span class="sub">lưu lúc ${it.time}</span></div>${thumb(it,'l',o.hl)}<button class="btn" data-act="closeView" type="button">Đóng</button></div></div>`}
+  if(o.type==='form')return formHTML();
+  return'';
+}
+let snackTimer=null;
+function showSnack(text,undo){S.snack={text,undo};clearTimeout(snackTimer);snackTimer=setTimeout(()=>{S.snack=null;rerender()},5000)}
+function snack(){const s=S.snack;if(!s)return'';return `<div class="snack" role="status"><span>${esc(s.text)}</span>${s.undo?'<button type="button" data-act="undo">Hoàn tác</button>':''}</div>`}
+
+/* ======================= SỰ KIỆN ======================= */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el||!$('#phone').contains(el))return;
+  if(el.dataset.act==='closeView'&&e.target.closest('[data-stop]')&&el.tagName!=='BUTTON')return;
+  const act=el.dataset.act,id=+el.dataset.id;
+  switch(act){
+    case'begin':S.screen='feed';S.t0=Date.now();log('Bắt đầu Option A');break;
+    case'view':{const it=byId(id);S.m.views++;log(`${it.n} phóng to ảnh/ghi chú`);
+      if(S.ov&&S.ov.type==='form'){syncForm();S.prevForm=S.ov}
+      S.ov={type:'view',id,hl:S.ov&&S.ov.type==='form'?S.ov.hl:null};break}
+    case'closeView':S.ov=S.prevForm||null;S.prevForm=null;break;
+    case'mark':S.m.marks++;log(`${byId(id).n} bấm “Đánh dấu là việc cần làm”`);openForm(id);break;
+    case'edit':log(`${byId(id).n} mở Sửa`);openForm(id);break;
+    case'unmark':{const prev={...S.tasks[id]};delete S.tasks[id];S.m.unmarks++;log(`${byId(id).n} bỏ đánh dấu / xoá việc`);showSnack('Đã bỏ đánh dấu. Ghi chú gốc vẫn nguyên.',{id,prev});break}
+    case'closeOv':S.prevForm=null;clearTimeout(aiTimer);log(`${byId(S.ov.id).n} bấm Huỷ (${S.ov.isEdit?'không sửa':'không đánh dấu'})`);S.ov=null;break;
+    case'aiStart':syncForm();return aiStart();
+    case'aiStop':return aiStop();
+    case'aiReject':return aiReject();
+    case'pickDue':syncForm();S.ov.v.dueD=el.dataset.d;if(!S.ov.v.remD)S.ov.v.remD=el.dataset.d;if(!S.ov.v.remT)S.ov.v.remT='09:00';log(`${byId(S.ov.id).n} chọn hạn nhanh ${dayLabel(el.dataset.d)}`);break;
+    case'undo':{const u=S.snack&&S.snack.undo;if(u){if(u.prev)S.tasks[u.id]=u.prev;else delete S.tasks[u.id];S.m.undos++;log(`${byId(u.id).n} bấm Hoàn tác`)}S.snack=null;break}
+    case'toList':S.screen='list';log('Mở danh sách việc');break;
+    case'toFeed':S.screen='feed';log('Quay lại Ghi chú');break;
+    case'finish':S.screen='end';log(`Bấm “Xong” sau ${((Date.now()-S.t0)/1000).toFixed(0)}s`);break;
+    case'hardReset':clearTimeout(aiTimer);S=fresh();break;
+    default:return;
+  }
+  render();
+});
+document.addEventListener('submit',e=>{if(e.target.id==='taskForm'){e.preventDefault();saveForm()}});
+document.addEventListener('input',e=>{ // người dùng sửa ô AI điền → bỏ nhãn AI gợi ý ở ô đó
+  const o=S.ov;if(!o||o.type!=='form')return;const map={fTitle:'title',fDueD:'dueD',fDueT:'dueT',fRemD:'remD',fRemT:'remT'};
+  const k=map[e.target.id];if(k&&o.aiFields[k]){delete o.aiFields[k];e.target.classList.remove('aifill');const lbl=e.target.closest('label');const t=lbl&&lbl.querySelector('.tag');if(t)t.remove()}
+  if(e.target.id==='fDueD'){syncForm();render()}
+});
+$('#resetBtn').addEventListener('click',()=>{if(!S.resetArm){S.resetArm=true;render();setTimeout(()=>{S.resetArm=false;rerender()},3000);return}clearTimeout(aiTimer);S=fresh();render()});
+const toggleNotes=()=>{const n=$('#notes');n.hidden=!n.hidden;renderNotes()};
+$('#notesBtn').addEventListener('click',toggleNotes);
+document.addEventListener('keydown',e=>{if(e.shiftKey&&(e.key==='D'||e.key==='d')&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();toggleNotes()}});
+
+/* ======================= PANEL ĐIỀU PHỐI ======================= */
+function check(){
+  const T=S.tasks,r=[];
+  const t1=T[1];r.push(['① Zalo có nhắc trước 21:00 T6 4/12',t1&&!t1.noRem&&(t1.remD+' '+t1.remT)<='2026-12-04 21:00'?'✓':'✗']);
+  r.push(['② Slide KHÔNG bị đánh dấu',T[2]?'✗':'✓']);
+  r.push(['③ Tiền điện có hạn + nhắc',T[3]&&T[3].dueD&&!T[3].noRem?'✓':(T[3]?'△ có việc, thiếu hạn/nhắc':'✗')]);
+  r.push(['④ Fix API có hạn cụ thể',T[4]&&T[4].dueD?'✓':(T[4]?'△ thiếu hạn':'✗')]);
+  r.push(['⑤ HITL (tuỳ, không gấp)',T[5]?'có lưu':'bỏ qua']);
+  return r;
+}
+function renderNotes(){
+  const n=$('#notes');if(n.hidden)return;const m=S.m;
+  const sec=S.t0?((Date.now()-S.t0)/1000).toFixed(0)+'s':'—';
+  n.innerHTML=`<h3>Ghi chú điều phối · Option A</h3>
+   <div><h4>Kỳ vọng</h4><ul><li>Tự lướt 5 mục, phóng to ① và ② để phân biệt.</li><li>Đánh dấu ①③④ (⑤ tuỳ), không đánh dấu ②.</li><li>Có thể bấm “AI đọc hộ”, rồi tự chọn hạn cho ③④.</li></ul></div>
+   <div><h4>Quan sát</h4><ul><li>Có đọc nhãn dưới nút “AI đọc hộ” không; có hỏi “AI có tự đặt lịch không?”.</li><li>Có bấm AI cho ② rồi mới bỏ, hay tự bỏ qua ngay.</li><li>Phản ứng với nhãn vàng “Chưa rõ hạn — bạn tự chọn” ở ③④.</li><li>Có sửa ô có nhãn “AI gợi ý” hay chấp nhận luôn.</li><li>Than phiền về công thao tác từng mục / lo quên đánh dấu.</li></ul></div>
+   <div><h4>Không giải thích</h4><ul><li>Nút “AI đọc hộ” làm gì.</li><li>Mục nào là việc thật.</li><li>Nhãn tím “AI gợi ý”.</li></ul></div>
+   <div><h4>Số liệu (${sec})</h4><table>
+     <tr><td>Bấm đánh dấu</td><td>${m.marks}</td><td>Gọi AI</td><td>${m.aiCalls}</td></tr>
+     <tr><td>Dừng AI</td><td>${m.aiStops}</td><td>Xoá gợi ý</td><td>${m.aiRejects}</td></tr>
+     <tr><td>Sửa ô AI</td><td>${m.aiEdits}</td><td>Lưu tự gõ</td><td>${m.manualSaves}</td></tr>
+     <tr><td>Phóng to</td><td>${m.views}</td><td>Bỏ đánh dấu</td><td>${m.unmarks}</td></tr>
+     <tr><td>Hoàn tác</td><td>${m.undos}</td><td>Việc đã lưu</td><td>${Object.keys(S.tasks).length}</td></tr></table></div>
+   <div><h4>Kết quả so với đáp án</h4><table>${check().map(([a,b])=>`<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join('')}</table></div>
+   <div><h4>Câu hỏi sau phiên</h4><ul><li>“Việc nào sẽ nhắc bạn lúc nào?” (ghi số câu đúng)</li><li>“Bạn có lo mình quên đánh dấu một mục nào không?”</li><li>“Lúc bấm AI đọc hộ, bạn nghĩ AI sẽ làm gì?”</li></ul></div>
+   <div><h4>Nhật ký</h4><div class="log">${S.log.length?esc(S.log.join('\n')):'(chưa có thao tác)'}</div></div>`;
+}
+render();
+</script>
