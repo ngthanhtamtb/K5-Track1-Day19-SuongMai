@@ -52,13 +52,13 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 *(Mỗi thành viên viết 1 đoạn rõ ràng: Họ tên, Mã học viên, Option phụ trách, đóng góp vào Human–AI Decision Table và việc hỗ trợ đồng đội)*
 
 - **Nguyễn Thành Tâm — `2A202603933`:**  
-  Phụ trách **Option A (User-Led + In-line Assist)**; `[đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`.
+  Phụ trách **Option A (User-Led + In-line Assist)**; khởi tạo repo, thiết kế khung Chặng 1–3 (`Hypothesis Problem`, `Comparison Contract`, `Human–AI Decision Table`), dựng bộ 3 prototype trên Google Stitch và trực tiếp điều phối Phiên 3 (Trịnh Gia Huy).
 
 - **Lê Tuấn Đạt — `2A202603949`:**  
-  Phụ trách **Option B (Inbox Cuối Ngày Co-Creation)**; `[đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`.
+  Phụ trách **Option B (Inbox Cuối Ngày Co-Creation)**; chuẩn hoá bộ câu hỏi & kịch bản kiểm thử theo chuẩn 6 luật điều phối cho cả nhóm, trực tiếp điều phối Phiên 2 (Minh) và tổng hợp dữ liệu đối chiếu 3 phiên vào bảng tổng kết & Next Change.
 
 - **Đỗ Thanh Mai — `2A202603862`:**  
-  Phụ trách **Option C (Autonomous Realtime Agent)**; `[đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`.
+  Phụ trách **Option C (Autonomous Realtime Agent)**; trực tiếp điều phối Phiên 1 (Nguyễn Huy Tấn), ghi nhận phản hồi chi tiết về ranh giới *Act/Ask* và tính năng chọn giờ nhanh làm cơ sở cho quyết định Next Change.
 
 ---
 
@@ -66,20 +66,20 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 *(Chi tiết từng phiên xem tại `prototype-feedback-[MãHV].md` và bản tổng hợp tại [group-feedback-synthesis.md](./group-feedback-synthesis.md))*
 
 ### Tóm tắt 3 phiên kiểm thử độc lập
-- **Phiên 1 (Điều phối: `[Họ tên / Mã HV 1]`):** `[Tóm tắt dữ kiện quan sát chính từ người dùng 1]`
-- **Phiên 2 (Điều phối: `[Họ tên / Mã HV 2]`):** `[Tóm tắt dữ kiện quan sát chính từ người dùng 2]`
+- **Phiên 1 (Điều phối: Đỗ Thanh Mai — `2A202603862` · Người thử: Nguyễn Huy Tấn):** Thứ tự `C → A → B`. Ở Option C, người dùng hơi giật mình khi ghi chú đọc thêm (*Human-in-the-loop*) tự động bật lịch `10:00 CN`, và thấy bất tiện vì sửa giờ phải bấm `Hoàn tác`. Ở Option A, khựng giữa 2 bước tách biệt và thấy mỏi tay nếu ghi nhiều mẩu. Ở Option B, hoàn thành gọn gàng nhờ banner rõ ràng, tách sẵn `Nhiễu đã lọc (1)` và gắn badge vàng `Độ tự tin: Thấp`. Kết luận phiên: **chọn Option B**, góp ý bổ sung nút chọn giờ nhanh như C và cảnh báo việc gấp trước `20:00`.
+- **Phiên 2 (Điều phối: Lê Tuấn Đạt — `2A202603949` · Người thử: Minh):** Thứ tự `B → C → A`. Ở Option B, đọc ngay banner *"Lịch nhắc chỉ bật sau khi bạn bấm Duyệt"*, khựng nhẹ 3–4s khi tự gõ tay giờ cho 2 mục thiếu hạn, chủ động kiểm tra tab `Nhiễu đã lọc (1)` rồi xác nhận. Ở Option C, giật mình khi thấy 2 lịch tự bật sẵn (nhất là note đọc thêm), phải kéo kiểm tra kỹ phần `AI đã tự đặt nhắc`, nhưng thích chip chọn giờ nhanh. Ở Option A, khựng 3–4s lúc đầu và thấy thao tác lặp lại nhiều bước. Kết luận phiên: **chọn Option B**, đề xuất thêm chip chọn giờ nhanh và nhắc ca gấp trong ngày.
 - **Phiên 3 (Điều phối: Nguyễn Thành Tâm — `2A202603933` · Người thử: Trịnh Gia Huy):** Ở Option A, người dùng thử đi thử lại *"AI đọc hộ"* và *"Xoá gợi ý"* để kiểm chứng cơ chế, xem *"Không phải việc"* rồi đọc hướng dẫn minh chứng ở màn thông báo. Ở Option B, người dùng điền ngay vào các ô hạn còn trống, duyệt toàn bộ checklist rồi đặt lịch nhanh. Ở Option C, người dùng bị khựng trước nhiều nút chọn giờ, không hiểu một số lịch ở tab *"Đã đặt"* từ đâu ra nên chuyển qua lại 2 màn để đối chiếu lệch/mất rồi bấm Hoàn tác. Kết luận phiên: **thích UI hiện hết đầu việc của B nhưng muốn tính năng tự đặt lịch của C**.
 
 ### Bảng tổng hợp 3 phiên
 | Tiêu chí quan sát | Option A | Option B | Option C |
 | :--- | :--- | :--- | :--- |
-| Khả năng tự hoàn thành nhiệm vụ | `[...]` | `[...]` | `[...]` |
-| Điểm vướng / Hiểu nhầm của người dùng | `[...]` | `[...]` | `[...]` |
-| Cảm nhận kiểm soát (Agency & Recovery) | `[...]` | `[...]` | `[...]` |
+| Khả năng tự hoàn thành nhiệm vụ | 3/3 tự hoàn thành nhưng thao tác chậm, lặp lại nhiều bước (`Đánh dấu` → `AI đọc hộ` → `Lưu nhắc`). | 3/3 tự hoàn thành trơn tru và gọn nhất nhờ thấy toàn cảnh 1 danh sách và tách sẵn nhiễu. | 3/3 hoàn thành nhưng Tấn & Minh phải kéo kiểm tra lại kỹ, còn Huy lật qua lại 2 màn đối chiếu. |
+| Điểm vướng / Hiểu nhầm của người dùng | Khựng giữa 2 bước tách biệt (trái/phải); phải gõ tay nhiều lần cho mục thiếu hạn. | Khựng nhẹ 3–4s khi phải gõ tay vào ô giờ trống; lo việc gấp trong ngày chờ tới `20:00` bị trễ. | Giật mình / không hiểu nguồn gốc lịch đã tự bật sẵn (nhất là note đọc thêm bị đặt `10:00 CN`); không sửa giờ trực tiếp trên thẻ đã đặt. |
+| Cảm nhận kiểm soát (Agency & Recovery) | An toàn tuyệt đối (AI đứng yên chờ gọi), dễ đối chiếu `Bản gốc` & `Xoá gợi ý`, nhưng tốn công. | Cân bằng tốt nhất: nắm quyền `Duyệt` trước khi bật chuông, tin cậy nhờ nhãn vàng `Độ tự tin: Thấp` & `Hoàn tác`. | Bị cảm giác mất kiểm soát/nghi ngờ khi AI tự đặt nhắc ngầm; Huy bấm `Hoàn tác` phần AI tự đặt ở cuối phiên. |
 
 ### Quyết định Next Change & Ẩn số Still Unproven
-- **Quyết định Next Change (1 thay đổi sắc bén tiếp theo):** `[...]`
-- **Những ẩn số Still Unproven (chưa được chứng minh):** `[...]`
+- **Quyết định Next Change (1 thay đổi sắc bén tiếp theo):** Giữ khung **Co-Creation của Option B** (AI gom nháp toàn bộ đầu việc, tách nhiễu giữ bản gốc, gắn nhãn vàng `Độ tự tin: Thấp`, chỉ bật chuông khi người dùng duyệt), đồng thời **tích hợp bộ chip chọn giờ nhanh 1 chạm (`20:00 Tối nay`, `09:00 Ngày mai`, …) từ Option C vào các thẻ thiếu hạn của Option B — kèm cảnh báo đẩy sớm khi phát hiện đầu việc có hạn trước `20:00` cùng ngày**.
+- **Những ẩn số Still Unproven (chưa được chứng minh):** (1) Khả năng người dùng duy trì thói quen mở Inbox `20:00` đều đặn trong 7–14 ngày thật khi tối bận rộn; (2) Độ chính xác thực tế của AI trên ảnh chụp mờ, tiếng Việt viết tắt/không dấu hoặc tin nhắn thoại thật ngoài đời.
 
 ---
 
@@ -90,3 +90,5 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
   1. **Tạo khung repo:** Khởi tạo cấu trúc tệp chuẩn theo rubric nộp bài. *(Tự sửa: xoá các link/nội dung AI điền sẵn trong `prototype-link.md` để giữ đúng pattern trước khi tự điền phân công thật).*
   2. **Gen prototype:** Dùng Google Stitch và Antigravity để gen giao diện tương tác cho micro-prototype theo bộ 5 mẩu dữ liệu dùng chung. *(Tự sửa: phản biện rút gọn Option A từ nhiều bước về 1 chạm tại chỗ và tách đúng mã Option A tránh trùng nhầm Option C).*
   3. **Viết tài liệu:** Tổng hợp dữ kiện từ Ngày 17 để soạn thảo Chặng 1–3 (`Hypothesis Problem`, `Comparison Contract`, `Human–AI Decision Table`) và chuẩn hoá báo cáo. *(Tự kiểm chứng: rà soát lại toàn bộ lập luận và tự chạy kiểm thử trên người dùng thật, không dùng AI bịa dữ liệu quan sát).*
+- **Lê Tuấn Đạt (`2A202603949`)** sử dụng **Antigravity (Gemini)** để soạn khung câu hỏi điều phối Phiên 2, sắp xếp ghi chú quan sát thật từ Minh và tổng hợp bảng đối chiếu 3 phiên kèm Next Change. *(Tự kiểm chứng: tự phỏng vấn Minh trực tiếp, đối chiếu tên nút thật trên Stitch và tự chốt 1 Next Change duy nhất).*
+- **Đỗ Thanh Mai (`2A202603862`)** sử dụng **Antigravity (Gemini)** để chuẩn hoá ghi chép khảo sát thật từ Phiên 1 (Nguyễn Huy Tấn) vào mẫu `prototype-feedback-2A202603862.md`. *(Tự kiểm chứng: tự phỏng vấn Tấn trực tiếp và rà soát 100% trích dẫn nguyên văn).*
