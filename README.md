@@ -52,7 +52,7 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 *(Mỗi thành viên viết 1 đoạn rõ ràng: Họ tên, Mã học viên, Option phụ trách, đóng góp vào Human–AI Decision Table và việc hỗ trợ đồng đội)*
 
 - **Nguyễn Thành Tâm — `2A202603933`:**  
-  Phụ trách **Option A (User-Led + In-line Assist)**; `[đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`.
+  Phụ trách **Option A (User-Led + In-line Assist)**; khởi tạo cấu trúc repo nhóm, tổng hợp dữ kiện Ngày 17 sang Hypothesis Problem 5 thành tố, xây dựng Comparison Contract và Human–AI Decision Table (4 trụ cột Expectation, Agency, Evidence, Recovery) cho cả 3 phương án; thiết kế & tách hoàn chỉnh mã nguồn prototype Option A đồng bộ với Google Stitch; trực tiếp điều phối Phiên 3 (Trịnh Gia Huy) và tổng hợp dữ liệu 3 phiên cùng quyết định Next Change cho nhóm.
 
 - **Lê Tuấn Đạt — `2A202603949`:**  
   Phụ trách **Option B (Inbox Cuối Ngày Co-Creation)**; chuẩn bị kịch bản & bộ câu hỏi kiểm thử bám sát 6 luật điều phối cho Phiên 1 & Phiên 2, trực tiếp điều phối Phiên 2 (Minh) trên bộ prototype Stitch (`B → C → A`) và hoàn thiện phiếu ghi chép đối chiếu 4 tầng tư duy.
@@ -73,13 +73,13 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 ### Bảng tổng hợp 3 phiên
 | Tiêu chí quan sát | Option A | Option B | Option C |
 | :--- | :--- | :--- | :--- |
-| Khả năng tự hoàn thành nhiệm vụ | `[...]` | `[...]` | `[...]` |
-| Điểm vướng / Hiểu nhầm của người dùng | `[...]` | `[...]` | `[...]` |
-| Cảm nhận kiểm soát (Agency & Recovery) | `[...]` | `[...]` | `[...]` |
+| Khả năng tự hoàn thành nhiệm vụ | Tự hoàn thành hết nhưng chậm hơn B/C; Tấn và Minh thấy lặp/mỏi tay nếu nhiều mục; Huy thử lặp lại nút nhiều lần. | **3/3 người hoàn thành trơn tru nhất**, nắm quy trình nhanh và yên tâm nhờ thấy toàn bộ danh sách. | Tự hoàn thành hết nhưng **3/3 người đều dừng lại kiểm tra kỹ**; Huy bấm Hoàn tác phần AI tự đặt ở cuối phiên. |
+| Điểm vướng / Hiểu nhầm của người dùng | Khựng 3–4s giữa 2 bước tách biệt (*Đánh dấu* → *AI đọc hộ* → gõ giờ → *Lưu*). | Khựng 3–4s khi phải gõ tay vào ô `Chưa rõ hạn`; lo ngại việc gấp trước `20:00` phải chờ. | Giật mình vì AI tự đặt lịch `10:00 CN` cho note đọc thêm (Tấn, Minh); Huy không hiểu lịch tab *Đã đặt* từ đâu ra và phải đối chiếu qua lại 2 màn. |
+| Cảm nhận kiểm soát (Agency & Recovery) | Kiểm soát cao nhất, đối chiếu bản gốc dễ, nhưng đánh đổi bằng công sức thao tác thủ công. | Cân bằng tốt nhất: tin tưởng nhãn `Độ tự tin: Thấp`, `Trích từ gốc`, tách `Nhiễu đã lọc (1)` và giữ quyền bấm `Duyệt`. | Cảm giác mất kiểm soát khi AI tự đặt trước khi hỏi; sửa giờ phải bấm `Hoàn tác` (Tấn) hoặc bấm `Hoàn tác` toàn bộ (Huy). |
 
 ### Quyết định Next Change & Ẩn số Still Unproven
-- **Quyết định Next Change (1 thay đổi sắc bén tiếp theo):** `[...]`
-- **Những ẩn số Still Unproven (chưa được chứng minh):** `[...]`
+- **Quyết định Next Change (1 thay đổi sắc bén tiếp theo):** Giữ khung **Option B (Inbox Cuối Ngày Co-Creation)** làm nền, **gắn trực tiếp bộ chip chọn giờ nhanh (của Option C) vào các thẻ `Độ tự tin: Thấp / Thiếu hạn` ngay trên danh sách duyệt của Option B, đồng thời bổ sung cảnh báo sớm trong ngày nếu phát hiện việc có hạn trước `20:00`** (vẫn giữ nguyên tắc chỉ bật chuông sau khi người dùng bấm `Duyệt`).
+- **Những ẩn số Still Unproven (chưa được chứng minh):** (1) Tỷ lệ người dùng duy trì mở Inbox `20:00` đều đặn trong 7–14 ngày thật khi tối bận; (2) Độ chính xác của AI khi ghi chú thực tế viết tắt/tối nghĩa hoặc phân mảnh đa kênh 10–20 mẩu/ngày; (3) Hành vi ở nhóm người đi làm ngoài sinh viên.
 
 ---
 
