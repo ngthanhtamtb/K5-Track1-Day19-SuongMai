@@ -73,13 +73,13 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 ### Bảng tổng hợp 3 phiên
 | Tiêu chí quan sát | Option A | Option B | Option C |
 | :--- | :--- | :--- | :--- |
-| Khả năng tự hoàn thành nhiệm vụ | `[...]` | `[...]` | `[...]` |
-| Điểm vướng / Hiểu nhầm của người dùng | `[...]` | `[...]` | `[...]` |
-| Cảm nhận kiểm soát (Agency & Recovery) | `[...]` | `[...]` | `[...]` |
+| Khả năng tự hoàn thành nhiệm vụ | 3/3 tự hoàn thành nhưng thao tác chậm, lặp lại nhiều bước (`Đánh dấu` → `AI đọc hộ` → `Lưu nhắc`). | 3/3 tự hoàn thành trơn tru và gọn nhất nhờ thấy toàn cảnh 1 danh sách và tách sẵn nhiễu. | 3/3 hoàn thành nhưng Tấn & Minh phải kéo kiểm tra lại kỹ, còn Huy lật qua lại 2 màn đối chiếu. |
+| Điểm vướng / Hiểu nhầm của người dùng | Khựng giữa 2 bước tách biệt (trái/phải); phải gõ tay nhiều lần cho mục thiếu hạn. | Khựng nhẹ 3–4s khi phải gõ tay vào ô giờ trống; lo việc gấp trong ngày chờ tới `20:00` bị trễ. | Giật mình / không hiểu nguồn gốc lịch đã tự bật sẵn (nhất là note đọc thêm bị đặt `10:00 CN`); không sửa giờ trực tiếp trên thẻ đã đặt. |
+| Cảm nhận kiểm soát (Agency & Recovery) | An toàn tuyệt đối (AI đứng yên chờ gọi), dễ đối chiếu `Bản gốc` & `Xoá gợi ý`, nhưng tốn công. | Cân bằng tốt nhất: nắm quyền `Duyệt` trước khi bật chuông, tin cậy nhờ nhãn vàng `Độ tự tin: Thấp` & `Hoàn tác`. | Bị cảm giác mất kiểm soát/nghi ngờ khi AI tự đặt nhắc ngầm; Huy bấm `Hoàn tác` phần AI tự đặt ở cuối phiên. |
 
 ### Quyết định Next Change & Ẩn số Still Unproven
-- **Quyết định Next Change (1 thay đổi sắc bén tiếp theo):** `[...]`
-- **Những ẩn số Still Unproven (chưa được chứng minh):** `[...]`
+- **Quyết định Next Change (1 thay đổi sắc bén tiếp theo):** Giữ khung **Co-Creation của Option B** (AI gom nháp toàn bộ đầu việc, tách nhiễu giữ bản gốc, gắn nhãn vàng `Độ tự tin: Thấp`, chỉ bật chuông khi người dùng duyệt), đồng thời **tích hợp bộ chip chọn giờ nhanh 1 chạm (`20:00 Tối nay`, `09:00 Ngày mai`, …) từ Option C vào các thẻ thiếu hạn của Option B — kèm cảnh báo đẩy sớm khi phát hiện đầu việc có hạn trước `20:00` cùng ngày**.
+- **Những ẩn số Still Unproven (chưa được chứng minh):** (1) Khả năng người dùng duy trì thói quen mở Inbox `20:00` đều đặn trong 7–14 ngày thật khi tối bận rộn; (2) Độ chính xác thực tế của AI trên ảnh chụp mờ, tiếng Việt viết tắt/không dấu hoặc tin nhắn thoại thật ngoài đời.
 
 ---
 
