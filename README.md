@@ -55,7 +55,7 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
   Phụ trách **Option A (User-Led + In-line Assist)**; `[đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`.
 
 - **Lê Tuấn Đạt — `2A202603949`:**  
-  Phụ trách **Option B (Inbox Cuối Ngày Co-Creation)**; `[đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`.
+  Phụ trách **Option B (Inbox Cuối Ngày Co-Creation)**; chuẩn bị kịch bản & bộ câu hỏi kiểm thử bám sát 6 luật điều phối cho Phiên 1 & Phiên 2, trực tiếp điều phối Phiên 2 (Minh) trên bộ prototype Stitch (`B → C → A`) và hoàn thiện phiếu ghi chép đối chiếu 4 tầng tư duy.
 
 - **Đỗ Thanh Mai — `2A202603862`:**  
   Phụ trách **Option C (Autonomous Realtime Agent)**; `[đóng góp vào Human–AI Decision Table ở phần ..., hỗ trợ đồng đội ...]`.
@@ -67,7 +67,7 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
 
 ### Tóm tắt 3 phiên kiểm thử độc lập
 - **Phiên 1 (Điều phối: `[Họ tên / Mã HV 1]`):** `[Tóm tắt dữ kiện quan sát chính từ người dùng 1]`
-- **Phiên 2 (Điều phối: `[Họ tên / Mã HV 2]`):** `[Tóm tắt dữ kiện quan sát chính từ người dùng 2]`
+- **Phiên 2 (Điều phối: Lê Tuấn Đạt — `2A202603949` · Người thử: Minh):** Thứ tự `B → C → A`. Ở Option B, người dùng đọc ngay banner *"Lịch nhắc chỉ bật sau khi bạn bấm Duyệt"*, khựng nhẹ 3–4s khi phải gõ tay giờ cho 2 mục thiếu hạn, chủ động mở tab `Nhiễu đã lọc (1)` kiểm tra lại ảnh slide rồi bấm xác nhận. Ở Option C, giật mình khi thấy 2 lịch tự bật sẵn (nhất là ghi chú đọc thêm bị đặt `10:00 CN`), phải kéo kiểm tra kỹ phần `AI đã tự đặt nhắc`, nhưng thích bộ chip chọn giờ nhanh. Ở Option A, khựng 3–4s lúc đầu và thấy thao tác lặp lại nhiều bước. Kết luận phiên: **chọn Option B**, đề xuất thêm chip chọn giờ nhanh như C vào ô thiếu hạn và cảnh báo nếu có việc gấp trước `20:00`.
 - **Phiên 3 (Điều phối: Nguyễn Thành Tâm — `2A202603933` · Người thử: Trịnh Gia Huy):** Ở Option A, người dùng thử đi thử lại *"AI đọc hộ"* và *"Xoá gợi ý"* để kiểm chứng cơ chế, xem *"Không phải việc"* rồi đọc hướng dẫn minh chứng ở màn thông báo. Ở Option B, người dùng điền ngay vào các ô hạn còn trống, duyệt toàn bộ checklist rồi đặt lịch nhanh. Ở Option C, người dùng bị khựng trước nhiều nút chọn giờ, không hiểu một số lịch ở tab *"Đã đặt"* từ đâu ra nên chuyển qua lại 2 màn để đối chiếu lệch/mất rồi bấm Hoàn tác. Kết luận phiên: **thích UI hiện hết đầu việc của B nhưng muốn tính năng tự đặt lịch của C**.
 
 ### Bảng tổng hợp 3 phiên
@@ -90,3 +90,4 @@ Ba phương án A, B, C cùng giải quyết một bài toán và dùng chung 70
   1. **Tạo khung repo:** Khởi tạo cấu trúc tệp chuẩn theo rubric nộp bài. *(Tự sửa: xoá các link/nội dung AI điền sẵn trong `prototype-link.md` để giữ đúng pattern trước khi tự điền phân công thật).*
   2. **Gen prototype:** Dùng Google Stitch và Antigravity để gen giao diện tương tác cho micro-prototype theo bộ 5 mẩu dữ liệu dùng chung. *(Tự sửa: phản biện rút gọn Option A từ nhiều bước về 1 chạm tại chỗ và tách đúng mã Option A tránh trùng nhầm Option C).*
   3. **Viết tài liệu:** Tổng hợp dữ kiện từ Ngày 17 để soạn thảo Chặng 1–3 (`Hypothesis Problem`, `Comparison Contract`, `Human–AI Decision Table`) và chuẩn hoá báo cáo. *(Tự kiểm chứng: rà soát lại toàn bộ lập luận và tự chạy kiểm thử trên người dùng thật, không dùng AI bịa dữ liệu quan sát).*
+- **Lê Tuấn Đạt (`2A202603949`)** sử dụng **Antigravity (Gemini)** để soạn khung câu hỏi điều phối kiểm thử và chuẩn hoá phiếu ghi chép quan sát thật từ Phiên 2 (Minh) vào `prototype-feedback-2A202603949.md`. *(Tự kiểm chứng: trực tiếp điều phối buổi test với Minh trên Stitch, đối chiếu lại toàn bộ trích dẫn nguyên văn và tên nút thực tế, không dùng AI bịa dữ liệu).*
